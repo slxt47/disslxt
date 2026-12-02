@@ -1,0 +1,4 @@
+# Bauergebnisse und Abhängigkeiten der Desktop-App
+node_modules/
+dist/
+.cache/
