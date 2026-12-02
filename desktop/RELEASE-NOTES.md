@@ -121,4 +121,4 @@ and carry the SHA-512 of the packages themselves). Verify:
 Linux `sha256sum -c --ignore-missing SHA256SUMS` · macOS `shasum -a 256 disslxt-{{VERSION}}-mac-arm64.dmg` ·
 Windows (PowerShell) `Get-FileHash .\disslxt-{{VERSION}}-win.exe` – and compare with the line in `SHA256SUMS`.
 
-Docs: [docs/DESKTOP.md](https://github.com/slxt47/disslxt/blob/main/docs/DESKTOP.md)
+Doku / Docs: [docs/DESKTOP.md](https://github.com/slxt47/disslxt/blob/desktop-v{{VERSION}}/docs/DESKTOP.md)
