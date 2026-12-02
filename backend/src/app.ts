@@ -17,6 +17,8 @@ import { authRoutes } from './routes/auth.routes.js';
 import { channelRoutes } from './routes/channel.routes.js';
 import { guildRoutes } from './routes/guild.routes.js';
 import { healthRoutes } from './routes/health.js';
+import { instanceRoutes } from './routes/instance.routes.js';
+import { licenseRoutes } from './routes/license.routes.js';
 import { webhookRoutes } from './routes/webhook.routes.js';
 import { inviteRoutes } from './routes/invite.routes.js';
 import type { Fetcher } from './services/linkPreview.service.js';
@@ -119,7 +121,10 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
     timer.unref();
     app.addHook('onClose', async () => clearInterval(timer));
   }
+  // Lizenzprüfung selbst installierter Server (nur mit DISSLXT_LIZENZ; Tests prüfen selbst).
+  if (config.nodeEnv !== 'test') services.license.start();
   app.addHook('onClose', async () => {
+    services.license.stop();
     mailer.close();
     await services.push.idle();
   });
@@ -157,6 +162,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
   await app.register(
     async (api) => {
       await api.register(healthRoutes, { db });
+      await api.register(instanceRoutes, { config });
       await api.register(authRoutes, { services, config, hub });
       await api.register(webhookRoutes, { services, config });
       // Local development / E2E only: read captured mails instead of a real inbox. Never
@@ -182,6 +188,7 @@ export async function buildApp(opts: BuildAppOptions): Promise<FastifyInstance> 
         await protectedApi.register(userRoutes, { services, config });
         await protectedApi.register(friendRoutes, { services, config });
         await protectedApi.register(gifRoutes, { services, config });
+        await protectedApi.register(licenseRoutes, { services });
         await protectedApi.register(voiceRoutes, {
           services,
           config,

@@ -33,7 +33,11 @@ COPY --from=build /out/node_modules ./node_modules
 COPY --from=build /out/package.json ./package.json
 COPY --from=build /app/backend/dist ./dist
 COPY --from=build /app/backend/drizzle ./drizzle
+# Version (VERSION im Repo; das Release-Image setzt zusätzlich DISSLXT_VERSION aus dem Tag)
+COPY VERSION ./VERSION
+ARG DISSLXT_VERSION=
+ENV DISSLXT_VERSION=${DISSLXT_VERSION}
 USER node
 EXPOSE 3000
-# Migrations run on boot (see src/server.ts).
+# Migrations run on boot (see src/server.ts). dist/verwaltung.js: Betreiber-Werkzeug (Installer).
 CMD ["node", "dist/server.js"]

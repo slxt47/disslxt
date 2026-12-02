@@ -5,6 +5,12 @@ import { parseEnv } from 'node:util';
 import { z } from 'zod';
 
 const bool = z.enum(['true', 'false', '1', '0']).transform((v) => v === 'true' || v === '1');
+/** Leer oder eine http(s)-Adresse (Rechtstexte des Betreibers). */
+const legalUrl = z
+  .string()
+  .trim()
+  .default('')
+  .refine((v) => v === '' || /^https?:\/\/[^\s"'<>]+$/.test(v), 'must be empty or an http(s) URL');
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -35,7 +41,9 @@ const envSchema = z.object({
     .default('http://localhost:5173'),
   // 'log' keeps mails in memory and logs them; it exists for tests and local development only
   // and is rejected in production.
-  MAIL_TRANSPORT: z.enum(['smtp', 'log']).default('log'),
+  // 'off': keine Mails (selbst gehostet ohne SMTP). Konten schaltet dann der Betreiber frei
+  // (`sudo disslxt bestaetigen <mail>`); in Produktion erlaubt, weil nichts verloren geht.
+  MAIL_TRANSPORT: z.enum(['smtp', 'log', 'off']).default('log'),
   SMTP_HOST: z.string().default(''),
   SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
   // false = STARTTLS on 587 (iCloud); true = implicit TLS on 465.
@@ -86,10 +94,21 @@ const envSchema = z.object({
   TWO_FACTOR_KEY: z.string().default(''),
   // Cap for everything posted (uploads + message text), in GB.
   STORAGE_LIMIT_GB: z.coerce.number().positive().default(40),
+  // --- Selbst gehostet (Installer github.com/slxt47/disslxt-server) ---
+  /** Lizenzschlüssel DX-…; leer = keine Lizenzprüfung und keine Verbindung zum Lizenzserver. */
+  DISSLXT_LIZENZ: z.string().default(''),
+  /** Prüf-Schnittstelle des Lizenzdienstes (nur für Tests ändern). */
+  DISSLXT_LIZENZ_URL: z.url().default('https://lizenz.slxt.dev/api/v1/pruefen'),
+  /** machine-id für die anonyme Server-Kennung; leer = /etc/machine-id (vom Installer nur lesbar eingebunden). */
+  DISSLXT_MACHINE_ID_DATEI: z.string().default(''),
+  /** Eigene Rechtstexte des Betreibers (https://…); leer = auf selbst betriebenen Instanzen kein Link. */
+  DISSLXT_IMPRESSUM_URL: legalUrl,
+  DISSLXT_DATENSCHUTZ_URL: legalUrl,
+  DISSLXT_NUTZUNGSBEDINGUNGEN_URL: legalUrl,
 });
 
 export interface MailConfig {
-  transport: 'smtp' | 'log';
+  transport: 'smtp' | 'log' | 'off';
   smtp: { host: string; port: number; secure: boolean; user: string; pass: string };
   from: string;
   verificationTtlHours: number;
@@ -136,6 +155,17 @@ export interface Config {
   /** GIPHY API key for the GIF picker; null = GIFs switched off. */
   giphyApiKey: string | null;
   storage: { root: string; limitBytes: number };
+  /** Lizenzprüfung einer selbst installierten Instanz; null = aus (disslxt.slxt.org, Entwicklung). */
+  license: {
+    key: string;
+    url: string;
+    /** Datei mit der machine-id; null = /etc/machine-id bzw. /var/lib/dbus/machine-id. */
+    machineIdFile: string | null;
+    /** Letztes Ergebnis (0600) im Upload-Volume, damit es Neustarts übersteht. */
+    stateFile: string;
+  } | null;
+  /** Rechtstexte des Betreibers (null = nicht eingetragen). */
+  legal: { imprint: string | null; privacy: string | null; terms: string | null };
   ice: {
     stunUrls: string[];
     cloudflare: { keyId: string; apiToken: string } | null;
@@ -181,12 +211,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   }
   const e = parsed.data;
   if (e.NODE_ENV === 'production') {
+    // MAIL_TRANSPORT=off (selbst gehostet ohne SMTP) braucht keine SMTP-Angaben.
+    const smtpKeys = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'MAIL_FROM'] as const;
     const missing = [
-      ...(e.MAIL_TRANSPORT !== 'smtp' ? ['MAIL_TRANSPORT=smtp'] : []),
+      ...(e.MAIL_TRANSPORT === 'log' ? ['MAIL_TRANSPORT=smtp'] : []),
       ...(e.PUSH_TRANSPORT !== 'webpush' ? ['PUSH_TRANSPORT=webpush'] : []),
-      ...(['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'MAIL_FROM', 'PUBLIC_URL'] as const).filter(
-        (k) => !env[k],
-      ),
+      ...(e.MAIL_TRANSPORT === 'off' ? [] : smtpKeys).filter((k) => !env[k]),
+      ...(!env.PUBLIC_URL ? ['PUBLIC_URL'] : []),
     ];
     if (missing.length > 0) {
       throw new Error(`Invalid configuration: production requires ${missing.join(', ')}`);
@@ -245,6 +276,19 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     whisperUrl: e.WHISPER_URL.trim().replace(/\/$/, '') || null,
     linkPreviews: { enabled: e.LINK_PREVIEWS === 'true', dir: resolve(e.UPLOAD_DIR, 'previews') },
     storage: { root: resolve(e.UPLOAD_DIR), limitBytes: Math.round(e.STORAGE_LIMIT_GB * 1e9) },
+    license: e.DISSLXT_LIZENZ.trim()
+      ? {
+          key: e.DISSLXT_LIZENZ.replace(/\s+/g, '').toUpperCase(),
+          url: e.DISSLXT_LIZENZ_URL,
+          machineIdFile: e.DISSLXT_MACHINE_ID_DATEI.trim() || null,
+          stateFile: resolve(e.UPLOAD_DIR, 'system', 'lizenz.json'),
+        }
+      : null,
+    legal: {
+      imprint: e.DISSLXT_IMPRESSUM_URL || null,
+      privacy: e.DISSLXT_DATENSCHUTZ_URL || null,
+      terms: e.DISSLXT_NUTZUNGSBEDINGUNGEN_URL || null,
+    },
     files: { dir: resolve(e.UPLOAD_DIR, 'files') },
     avatars: { dir: resolve(e.UPLOAD_DIR, 'avatars') },
     voice: {

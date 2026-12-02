@@ -18,6 +18,8 @@ import type {
   DmChannelDto,
   FriendDto,
   AdminUserDto,
+  InstanceDto,
+  LicenseStatusDto,
   BadgeDto,
   GifDto,
   MyBadgesDto,
@@ -117,6 +119,12 @@ export const api = {
     }),
   adminStorage: () =>
     apiRequest<{ usedBytes: number; limitBytes: number }>('GET', '/admin/storage'),
+  /** Lizenz selbst installierter Server (sonst active: false). */
+  adminLicense: () => apiRequest<{ license: LicenseStatusDto }>('GET', '/admin/license'),
+  adminLicenseCheck: () =>
+    apiRequest<{ license: LicenseStatusDto }>('POST', '/admin/license/check'),
+  /** Version und Rechtstexte des Betreibers (ohne Anmeldung). */
+  instance: () => apiRequest<InstanceDto>('GET', '/instance'),
   me: () => apiRequest<{ user: UserDto }>('GET', '/auth/me'),
 
   listGuilds: () => apiRequest<{ guilds: GuildDto[] }>('GET', '/guilds'),

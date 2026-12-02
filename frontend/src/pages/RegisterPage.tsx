@@ -6,11 +6,13 @@ import { errorMessage } from '../api/client';
 import { CheckInbox } from '../components/CheckInbox';
 import { PasswordChecklist } from '../components/PasswordChecklist';
 import { useAuthStore } from '../store/auth';
-import { LegalLinks, SITE_URLS } from '../components/LegalLinks';
+import { LegalLinks } from '../components/LegalLinks';
+import { useLegalUrls } from '../lib/instance';
 
 export function RegisterPage() {
   const register = useAuthStore((s) => s.register);
   const location = useLocation();
+  const legal = useLegalUrls();
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -115,18 +117,29 @@ export function RegisterPage() {
             {error}
           </p>
         )}
-        <p className="form-hint" data-testid="register-consent">
-          Mit der Registrierung akzeptierst du die{' '}
-          <a href={SITE_URLS.terms} target="_blank" rel="noreferrer">
-            Nutzungsbedingungen
-          </a>{' '}
-          und bestätigst, mindestens 14 Jahre alt zu sein. Wie deine Daten verarbeitet werden, steht
-          in der{' '}
-          <a href={SITE_URLS.privacy} target="_blank" rel="noreferrer">
-            Datenschutzerklärung
-          </a>
-          .
-        </p>
+        {/* Selbst betriebene Instanzen: nur die Texte ihres Betreibers (sonst kein Hinweis). */}
+        {(legal.terms || legal.privacy) && (
+          <p className="form-hint" data-testid="register-consent">
+            {legal.terms && (
+              <>
+                Mit der Registrierung akzeptierst du die{' '}
+                <a href={legal.terms} target="_blank" rel="noreferrer">
+                  Nutzungsbedingungen
+                </a>{' '}
+                und bestätigst, mindestens 14 Jahre alt zu sein.{' '}
+              </>
+            )}
+            {legal.privacy && (
+              <>
+                Wie deine Daten verarbeitet werden, steht in der{' '}
+                <a href={legal.privacy} target="_blank" rel="noreferrer">
+                  Datenschutzerklärung
+                </a>
+                .
+              </>
+            )}
+          </p>
+        )}
         <button className="btn primary" type="submit" data-testid="register-submit" disabled={busy}>
           {busy ? 'Registrieren…' : 'Registrieren'}
         </button>

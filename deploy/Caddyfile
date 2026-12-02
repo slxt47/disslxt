@@ -1,22 +1,29 @@
 # disslxt reverse proxy behind a Cloudflare Tunnel: Cloudflare terminates HTTPS, cloudflared on
 # the host forwards to http://localhost:${HTTP_PORT}, which docker compose binds to 127.0.0.1 only.
 # Caddy serves the static SPA and forwards /api + /ws to the backend.
+#
+# Selbst gehostet (Image ghcr.io/slxt47/disslxt-web, Installer github.com/slxt47/disslxt-server):
+# dieselbe Datei, der Installer setzt nur Umgebungsvariablen – ohne sie gilt alles wie oben.
+#   DISSLXT_SITE             Domain (statt :80) → Caddy holt das Zertifikat selbst (Let's Encrypt)
+#   DISSLXT_CADDY_GLOBAL     globale Optionen statt „auto_https off“ (email …, admin off, …)
+#   DISSLXT_TRUSTED_PROXIES  leer = Caddy steht direkt im Internet, X-Forwarded-For zählt nicht
+#   DISSLXT_BACKEND          Adresse des Backends (Vorgabe backend:3000)
 {
 	# Plain HTTP only; TLS is Cloudflare's job.
-	auto_https off
+	{$DISSLXT_CADDY_GLOBAL:auto_https off}
 
 	servers {
 		# Requests arrive from cloudflared via the Docker bridge (a private address), with the real
 		# client appended to X-Forwarded-For by Cloudflare's edge. Strict mode reads it right to
 		# left, so entries a client puts in front of it are ignored. The port itself is loopback
 		# only, so nobody can reach Caddy without going through the tunnel.
-		trusted_proxies static private_ranges
+		{$DISSLXT_TRUSTED_PROXIES:trusted_proxies static private_ranges}
 		trusted_proxies_strict
 		client_ip_headers X-Forwarded-For
 	}
 }
 
-:80 {
+{$DISSLXT_SITE::80} {
 	encode zstd gzip
 
 	# Security headers for everything served from here (the API adds its own helmet headers too).
@@ -30,13 +37,13 @@
 	# The backend trusts X-Forwarded-For (TRUST_PROXY=true). Overwrite it with the single resolved
 	# client address so a client-supplied X-Forwarded-For can never reach the rate limiter.
 	handle /api/* {
-		reverse_proxy backend:3000 {
+		reverse_proxy {$DISSLXT_BACKEND:backend:3000} {
 			header_up X-Forwarded-For {client_ip}
 		}
 	}
 
 	handle /ws {
-		reverse_proxy backend:3000 {
+		reverse_proxy {$DISSLXT_BACKEND:backend:3000} {
 			header_up X-Forwarded-For {client_ip}
 		}
 	}
