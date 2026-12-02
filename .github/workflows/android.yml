@@ -12,7 +12,6 @@ on:
   workflow_dispatch: # manuell (Build-Probe, ohne Tag/Release)
   push:
     tags: ['android-v*']
-    branches: [apps-android] # VORÜBERGEHEND: CI-Probe vor dem Zusammenführen, wird wieder entfernt
 permissions:
   contents: read
 jobs:
