@@ -100,8 +100,8 @@ Adresse gelten nach einem Neustart:
   starten und disslxt X.Y.Z installieren“, „Beim Anmelden starten“, „Einstellungen (Datei) öffnen“, „Beenden“.
 - **Ungelesene:** Die App liest die Zahl aus dem Seitentitel – `"(3) disslxt"` → 3, `"(99+) disslxt"` → 99, sonst 0 –
   und zeigt sie als Dock-Zahl (macOS; braucht die Mitteilungs-Erlaubnis), Zahl am Starter (Linux mit Unity-Starter),
-  roten Punkt an der Taskleiste (Windows) und im Tray-Tooltip/-Menü. Die Web-App setzt so einen Titel heute noch nicht
-  (siehe „Was die Web-App dafür tun kann“).
+  roten Punkt an der Taskleiste (Windows) und im Tray-Tooltip/-Menü. Die Web-App setzt den Titel in der Desktop-App
+  (siehe „Was die Web-App dafür tut“).
 - **Beim Anmelden starten** (Vorgabe aus): Windows über die Anmeldeobjekte (`setLoginItemSettings`, mit
   `--versteckt`), macOS über die Anmeldeobjekte des Systems (erkannt an `wasOpenedAtLogin`), Linux über
   `~/.config/autostart/disslxt.desktop` (`$XDG_CONFIG_HOME` wird beachtet; Programm = `$APPIMAGE` bzw. die
@@ -143,22 +143,24 @@ window.disslxtDesktop = {
 - Ohne `beiOeffnen`-Hörer navigiert die Brücke selbst (`location.assign(pfad)`, lädt die Seite neu); mit Hörer kann
   die Web-App ohne Neuladen routen (WebSocket bleibt offen). Höchstens 4 Hörer.
 
-### Was die Web-App dafür tun kann (Vorschlag, nicht umgesetzt)
+### Was die Web-App dafür tut (`frontend/src/desktop/`)
 
-Die Hülle ändert die Web-App nicht. Damit Mitteilungen und Zähler in der Desktop-App ankommen, bräuchte `frontend/`:
+Nur wenn `window.disslxtDesktop` da ist (im Browser ändert sich nichts):
 
-1. **Mitteilungen aus der WebSocket:** Wenn `window.disslxtDesktop` da ist und das Ereignis eine Mitteilung wäre (wie
-   beim Push: neue Nachricht/Erwähnung, Beitritt, Sprachkanal; nicht für den sichtbar offenen Kanal,
-   `document.visibilityState === 'hidden'` oder anderer Kanal), `disslxtDesktop.benachrichtigen({ titel, text, pfad,
-   kennung: 'kanal:' + id })` aufrufen und einmal `disslxtDesktop.beiOeffnen((p) => navigate(p))` registrieren.
-   Stummgeschaltete Server wie beim Push beachten.
-2. **Text in den Einstellungen:** In der Desktop-App statt „Dieser Browser unterstützt keine Mitteilungen.“ (Zustand
-   `unsupported`, weil die Brücke `PushManager` entfernt) „Mitteilungen kommen in der Desktop-App direkt“ zeigen.
-3. **Zähler im Titel:** `document.title = n > 0 ? \`(${n}) disslxt\` : 'disslxt'` (Summe der Ungelesenen) – hilft
-   auch im Browser-Tab.
-4. Diktieren und Passkeys blendet die Web-App schon selbst aus (Feature-Erkennung, siehe „Sicherheit“); in den
-   Einstellungen stehen dann die Browser-Texte („wird von diesem Browser nicht unterstützt (z. B. Firefox)“, „Dieser
-   Browser kann keine Passkeys.“) – für die Desktop-App ggf. eigene Texte.
+1. **Mitteilungen aus der WebSocket** (`desktop.ts`, `desktopNotify`, aufgerufen in `RealtimeProvider`): nach den
+   Regeln des Push-Dienstes – nicht für eigene Nachrichten, nicht für den Kanal, der gerade vorne ist (Fenster hat den
+   Fokus und zeigt ihn), stummgeschaltete Server bleiben still, @Erwähnungen und Antworten kommen trotzdem.
+   Private Gespräche (`message.created`) mit Name und Vorschau wie beim Push; Server-Kanäle (`channel.activity`, ohne
+   Inhalt) als „#kanal · Server – Neue Nachricht von …“ bzw. „… hat dich erwähnt“. `kennung` = `kanal:<id>` (ersetzt
+   die vorige Mitteilung desselben Kanals) bzw. `erwaehnung:<nachricht>`.
+2. **Klick und Deep Links** (`DesktopBridge.tsx`): `beiOeffnen` → `navigate(safePath(pfad))`, ohne Neuladen.
+3. **Zähler im Titel:** `(n) disslxt` bzw. `(99+) disslxt` – private Gespräche ganz, Server ebenso, in
+   stummgeschalteten Servern nur Erwähnungen. Die stummgeschalteten Server lädt die Brücke beim Start.
+4. **Einstellungen › Mitteilungen:** eigener Text für die Desktop-App und „Testmitteilung anzeigen“ (lokal über die
+   Brücke) statt „Dieser Browser unterstützt keine Mitteilungen.“
+5. Diktieren und Passkeys blendet die Web-App schon selbst aus (Feature-Erkennung, siehe „Sicherheit“).
+
+Tests: `frontend/src/__tests__/desktop.test.ts`.
 
 ## Deep Links
 
@@ -339,8 +341,8 @@ dann einfach „Re-run failed jobs“.
 
 ## Grenzen
 
-- **Mitteilungen** nur, solange die App läuft (kein Web-Push in Electron) – und erst, wenn die Web-App die Brücke
-  oder die Notification-API nutzt (siehe Vorschlag oben). Dasselbe gilt für den Zähler (Titel).
+- **Mitteilungen** nur, solange die App läuft (kein Web-Push in Electron); für Server-Kanäle ohne Nachrichtentext
+  (das Ereignis `channel.activity` trägt keinen Inhalt).
 - **Passkeys** gibt es unter macOS und Linux in der Desktop-App nicht (ausgeblendet, siehe „Sicherheit“); unter
   Windows bleiben sie an, sind dort aber nicht von Hand geprüft. Anmeldung mit E-Mail + Passwort (+ Authenticator-Code)
   geht immer.

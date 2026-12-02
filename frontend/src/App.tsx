@@ -9,6 +9,7 @@ import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { ForgotPasswordPage, ResetPasswordPage } from './pages/PasswordResetPages';
 import { ServiceWorkerBridge } from './pwa/ServiceWorkerBridge';
 import { RealtimeProvider } from './realtime/RealtimeProvider';
+import { DesktopBridge } from './desktop/DesktopBridge';
 import { VoiceProvider } from './voice/VoiceProvider';
 import { safeNext } from './navigation';
 import { useAuthStore } from './store/auth';
@@ -38,6 +39,7 @@ export function RequireAuth() {
     <RealtimeProvider>
       <VoiceProvider>
         <ServiceWorkerBridge />
+        <DesktopBridge />
         <Outlet />
       </VoiceProvider>
     </RealtimeProvider>
