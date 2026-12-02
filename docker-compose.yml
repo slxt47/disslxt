@@ -143,6 +143,10 @@ services:
     ports:
       # Loopback only: the app must not be reachable except through the tunnel.
       - '127.0.0.1:${HTTP_PORT:-8091}:80'
+    environment:
+      # Android-App: SHA-256 des Signatur-Zertifikats für /.well-known/assetlinks.json (öffentlich, kein Geheimnis;
+      # leer = 404). Siehe docs/MOBIL.md „assetlinks.json“.
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
     volumes:
       - caddy_data:/data
       - caddy_config:/config

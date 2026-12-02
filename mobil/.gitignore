@@ -1,0 +1,16 @@
+node_modules/
+android.neu/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+# Signatur-Schlüssel nie ins Repo (liegen nur auf dem Server in ~/geheim/disslxt-android/, siehe
+# scripts/schluessel-erzeugen.sh)
+*.keystore
+*.jks
+*.jks.b64
+*.p12
+*.pem
+passwoerter.env
+schluessel/
+geheim/

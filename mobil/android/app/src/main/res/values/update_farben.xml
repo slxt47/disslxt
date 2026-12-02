@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- disslxt: Farben des Update-Hinweises wie die Web-App im dunklen Modus (frontend/src/styles.css): Hintergrund =
+     backgroundColor aus build.gradle (#04050D, background_color des Web-Manifests), Text #f2f2f7 / #b4b6cc, Akzent
+     #a993ff mit Text darauf #0b0b10. Kontraste auf dem Hintergrund: Text 18:1, Text2 10:1, Akzent 8:1, Linie 3.3:1;
+     Text auf dem Akzent 7.8:1. -->
+<resources>
+    <color name="update_text">#F2F2F7</color>
+    <color name="update_text2">#B4B6CC</color>
+    <color name="update_akzent">#A993FF</color>
+    <color name="update_auf_akzent">#0B0B10</color>
+    <color name="update_linie">#5A5F8E</color>
+</resources>
