@@ -41,6 +41,28 @@
 		}
 	}
 
+	# Android-App (mobil/, docs/MOBIL.md „assetlinks.json“): Digital Asset Links, damit Chrome die signierte App ohne
+	# Adressleiste zeigt. ANDROID_CERT_SHA256 = SHA-256 des Signatur-Zertifikats (AB:CD:…, Großbuchstaben), bis zu drei
+	# Komma-getrennt (z. B. eigener Upload-Schlüssel und Play-App-Signatur). Leer oder ungültig: 404 statt der App-Seite.
+	# Test: sh mobil/scripts/assetlinks-test.sh
+	handle /.well-known/assetlinks.json {
+		map {env.ANDROID_CERT_SHA256} {android_sha256} {
+			"~^ *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *$" "\"${1}\""
+			"~^ *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *, *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *$" "\"${1}\",\"${2}\""
+			"~^ *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *, *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *, *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *$" "\"${1}\",\"${2}\",\"${3}\""
+			default ""
+		}
+		@ohne_android vars {android_sha256} ""
+		handle @ohne_android {
+			respond 404
+		}
+		handle {
+			header Content-Type application/json
+			header Cache-Control "public, max-age=300"
+			respond "[\{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":\{\"namespace\":\"android_app\",\"package_name\":\"org.slxt.disslxt.twa\",\"sha256_cert_fingerprints\":[{android_sha256}]\}\}]" 200
+		}
+	}
+
 	handle {
 		# CSP3 'self' already covers same-origin wss:// in current browsers; wss://{host} is
 		# listed explicitly for older ones.
