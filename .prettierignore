@@ -9,3 +9,5 @@ docs
 # Kopien fremder Quellen: modus.js nur über ~/bin/modus/quelle.js + verteilen.py, himmel.js von slxt.dev
 sites/shared/modus.js
 sites/shared/himmel.js
+# Android-Projekt: von Bubblewrap erzeugt (mobil/scripts/twa-erzeugen.sh), Test-Daten = echte API-Antworten
+mobil/android
