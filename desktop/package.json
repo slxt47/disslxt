@@ -1,7 +1,7 @@
 {
   "name": "disslxt-desktop",
   "productName": "disslxt",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "disslxt – Chat für Communities: Desktop-App (Electron-Hülle um disslxt.slxt.org)",
   "license": "UNLICENSED",
   "author": "slxt <fneubauer@slxt.org>",

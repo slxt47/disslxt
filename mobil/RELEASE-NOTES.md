@@ -4,6 +4,10 @@ Kanäle. _English below._
 Die App öffnet disslxt.slxt.org im Vollbild über Chrome (Trusted Web Activity). Nachrichten, Sprachnachrichten,
 Sprachkanäle und Anrufe laufen wie in Chrome; Neuerungen der Seite kommen ohne neue App.
 
+### Neu in 1.0.1
+
+- Wartungsversion ohne neue Funktionen – mit ihr kommt das erste automatische Update von 1.0.0 („disslxt 1.0.1 ist da“).
+
 ### Das kann die App
 
 - **Eigenes App-Symbol und Vollbild:** Die APK ist mit dem disslxt-Schlüssel signiert, den disslxt.slxt.org bestätigt –
@@ -42,6 +46,10 @@ channels.
 
 The app opens disslxt.slxt.org full screen via Chrome (Trusted Web Activity). Messages, voice messages, voice channels
 and calls work as in Chrome; updates to the site arrive without a new app.
+
+### New in 1.0.1
+
+- Maintenance release without new features – it brings the first automatic update from 1.0.0 (“disslxt 1.0.1 is here”).
 
 ### What the app does
 

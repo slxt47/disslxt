@@ -22,6 +22,12 @@ Sprachkanäle, Anrufe und Sprachnachrichten sind dieselbe Web-App; Neuerungen de
   - **Linux:** das AppImage aktualisiert sich selbst (Tipp: in `disslxt.AppImage` umbenennen, dann bleibt der Name
     gleich); das deb-Paket meldet nur, dass es eine neue Version gibt.
 
+### Neu in 1.0.1
+
+- Wartungsversion ohne neue Funktionen in der App selbst – mit ihr kommt das erste automatische Update von 1.0.0.
+- Seit dem 2. Dezember 2026 zeigt die App Mitteilungen des Systems und die Zahl der ungelesenen Nachrichten (Tray,
+  Dock, Taskleiste). Das kommt aus der Web-App und gilt auch schon für 1.0.0.
+
 ### Download
 
 | System                              | Datei                                                                                                                                                                              |
@@ -84,6 +90,12 @@ the site arrive without a new package.
     Storage” – please choose **“Always Allow”** (the ad-hoc signature changes with every version).
   - **Linux:** the AppImage updates itself (tip: rename it to `disslxt.AppImage` to keep the name); the deb package
     only tells you that a new version is available.
+
+### New in 1.0.1
+
+- Maintenance release without new features in the app itself – it brings the first automatic update from 1.0.0.
+- Since 2 December 2026 the app shows system notifications and the number of unread messages (tray, dock, taskbar).
+  This comes from the web app and already works in 1.0.0.
 
 ### Download
 
