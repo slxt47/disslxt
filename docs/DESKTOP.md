@@ -312,6 +312,31 @@ Ohne gekaufte Zertifikate (Entscheidung von Florian):
 | live gegen disslxt.slxt.org     | Anmeldeseite lädt, Brücke da, Service Worker aktiv, kein Passkey-Knopf, Hilfe-Link → Standardbrowser    |
 | einmalig, ohne die Brücken-Sperre | Push: `AbortError: Registration failed - push service not available`; Passkey-Anfrage (`timeout` 6 s): nach 15 s noch keine Antwort |
 
+### Ergebnis Workflow 2.12.2026 (Probelauf ohne Tag, Version 1.0.0)
+
+Lauf https://github.com/slxt47/disslxt/actions/runs/46876392963 – alle drei Systeme grün (der Job `release` läuft nur
+bei Tags). Update-E2E lokal zusätzlich mit `scripts/docker-update-e2e.sh` (Linux arm64) grün.
+
+| System | Prüfung | Ergebnis |
+|---|---|---|
+| macOS 15 (arm64-Runner) | Signatur | `disslxt.app` arm64 und x86_64: `Signature=adhoc`, Hardened Runtime, Entitlement da |
+| | Start-Probe | `mac-arm64/disslxt.app` läuft nach 20 s |
+| | manipulierte Prüfsumme | abgelehnt (`fehler`), Bundle unverändert, keine Reste |
+| | schreibgeschützter Ordner | nur Hinweis (`schreibschutz`), nichts geladen |
+| | Update beim Beenden | Bundle 1.0.0, Signatur gültig, kein Neustart |
+| | Update mit Neustart | 1.0.0 startet über `open` und meldet `{"version":"1.0.0","ergebnis":"ok"}` |
+| Windows Server 2025 (x64) | zip-Fassung | nur Hinweis (`zip`) |
+| | Installer-Update mit Neustart | `%LOCALAPPDATA%\Programs\disslxt\disslxt.exe` → 1.0.0, läuft, Status ok; differentiell (Range) |
+| Ubuntu 24.04 (x64) | entpackt (wie deb) | nur Hinweis (`paket`) |
+| | AppImage-Update mit Neustart | `disslxt-1.0.0-linux-x86_64.AppImage`, 1.0.0 meldet Erfolg; differentiell (Range) |
+| alle | Anfragen an den Feed | ohne `x-user-staging-id` |
+
+Pakete des Laufs: `disslxt-1.0.0-win.exe` (x64 + ARM64), `-win-x64.exe`, `-win-arm64.exe`, `-win-{x64,arm64}.zip`,
+`-mac-{arm64,x64}.{dmg,zip}`, `-linux-x86_64.AppImage`, `-linux-arm64.AppImage`, `-linux-{amd64,arm64}.deb`, dazu
+`latest.yml`, `latest-mac.yml`, `latest-linux.yml`, `latest-linux-arm64.yml` und Blockmaps. Ein erster Lauf scheiterte
+nur daran, dass GitHub für macOS-arm64 keinen Runner bereitstellen konnte („not acquired by Runner“, Kapazität) –
+dann einfach „Re-run failed jobs“.
+
 ## Grenzen
 
 - **Mitteilungen** nur, solange die App läuft (kein Web-Push in Electron) – und erst, wenn die Web-App die Brücke
