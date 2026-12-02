@@ -18,13 +18,13 @@ Formular nachziehen.
 
 ## 1. Übersicht
 
-| Frage | Antwort |
-|---|---|
-| Erhebt oder teilt deine App Nutzerdaten der erforderlichen Typen? | **Ja** |
-| Werden alle erhobenen Nutzerdaten bei der Übertragung verschlüsselt? | **Ja** – nur HTTPS/WSS über den Cloudflare-Tunnel; Anrufe per WebRTC (DTLS-SRTP), auch über das TURN-Relay |
-| Können Nutzer das Löschen ihrer Daten anfordern? | **Ja** – selbst in der App: Einstellungen › Konto › Konto löschen (`DELETE /api/users/me`, Passwort bestätigt); sonst per E-Mail an office@slxt.org |
-| URL zum Löschen des Kontos („Delete account URL“) | `https://disslxt.slxt.org/` (Einstellungen › Konto › Konto löschen) bzw. die Datenschutzerklärung, Abschnitt 6 |
-| Unabhängige Sicherheitsprüfung (MASA) | Nein |
+| Frage                                                                | Antwort                                                                                                                                             |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Erhebt oder teilt deine App Nutzerdaten der erforderlichen Typen?    | **Ja**                                                                                                                                              |
+| Werden alle erhobenen Nutzerdaten bei der Übertragung verschlüsselt? | **Ja** – nur HTTPS/WSS über den Cloudflare-Tunnel; Anrufe per WebRTC (DTLS-SRTP), auch über das TURN-Relay                                          |
+| Können Nutzer das Löschen ihrer Daten anfordern?                     | **Ja** – selbst in der App: Einstellungen › Konto › Konto löschen (`DELETE /api/users/me`, Passwort bestätigt); sonst per E-Mail an office@slxt.org |
+| URL zum Löschen des Kontos („Delete account URL“)                    | `https://disslxt.slxt.org/` (Einstellungen › Konto › Konto löschen) bzw. die Datenschutzerklärung, Abschnitt 6                                      |
+| Unabhängige Sicherheitsprüfung (MASA)                                | Nein                                                                                                                                                |
 
 **Keine Weitergabe** im Sinne von Google: keine Werbung, kein Tracking, keine Analyse-SDKs, kein Verkauf. Dienstleister
 (Hetzner, Cloudflare, iCloud Mail für den Versand) gelten nach Googles Definition nicht als „Weitergabe“. GIFs lädt der
@@ -36,22 +36,22 @@ Abschnitt 4.
 Zweck jeweils: **App-Funktionalität**, bei Sicherheitsdaten zusätzlich **Betrugsprävention, Sicherheit, Compliance**.
 Nie: Werbung, Analyse, Personalisierung.
 
-| Play-Kategorie → Typ | Erhoben? | Pflicht/optional | Was genau | Aufbewahrung |
-|---|---|---|---|---|
-| Personenbezogene Daten → **Name** | Ja | Pflicht (Benutzername), optional Anzeigename | Konto (`users`) | bis zur Löschung des Kontos |
-| Personenbezogene Daten → **E-Mail-Adresse** | Ja | Pflicht | Konto, Bestätigungs- und Passwort-Mails; Versandprotokoll gegen Missbrauch (`mail_log`, 1 Tag) | bis zur Löschung; unbestätigte Registrierungen 24 h |
-| Personenbezogene Daten → **Nutzer-IDs** | Ja | Pflicht | interne Konto-ID, Sitzungen (Browser, System, letzte Aktivität – keine IP), Passkeys (öffentlicher Schlüssel) | Sitzungen höchstens 30 Tage; sonst bis zur Löschung |
-| Nachrichten → **Andere In-App-Nachrichten** | Ja | Optional | Nachrichten, Reaktionen, Umfragen, Termine, Lesestand je Kanal; nicht Ende-zu-Ende-verschlüsselt | bis gelöscht (Nachricht, Server, Konto) |
-| Fotos und Videos → **Fotos** | Ja | Optional | Profilbild, Bilder in Nachrichten | bis gelöscht |
-| Fotos und Videos → **Videos** | Ja | Optional | Videodateien in Nachrichten; Videoanrufe laufen direkt zwischen den Geräten (**flüchtig**, nicht aufgezeichnet) | Dateien bis gelöscht |
-| Audio → **Sprach- oder Tonaufnahmen** | Ja | Optional | Sprachnachrichten (gespeichert, auf dem eigenen Server abgeschrieben, Text bei der Nachricht); Sprachkanäle/Anrufe **flüchtig** | bis gelöscht |
-| Dateien und Dokumente | Ja | Optional | Dateien in Nachrichten | bis gelöscht |
-| App-Aktivitäten → **Andere nutzergenerierte Inhalte** | Ja | Optional | Server, Kanäle, Rollen, Freundschaften, Status, Benachrichtigungs-Einstellungen, geplante Nachrichten | bis gelöscht |
-| App-Aktivitäten → **App-Interaktionen** | Nein | – | keine Nutzungsanalyse | – |
-| App-Infos und Leistung → **Absturzprotokolle / Diagnosedaten** | Nein | – | keine Fehler- oder Leistungsberichte an den Server; nur die Datenmenge über das TURN-Relay je Monat als Summe (`turn_usage`, ohne Personenbezug) | – |
-| Geräte- oder andere IDs | Ja (Push) | Optional | Web-Push-Abo: Endpunkt beim Push-Dienst + Schlüssel des Browsers (`push_subscriptions`) – nur wenn Mitteilungen eingeschaltet sind | bis ausgeschaltet / Konto gelöscht |
-| Standort | **Nein** | – | – | – |
-| Kontakte, Kalender, Finanzen, Gesundheit, Web-Verlauf, SMS, installierte Apps | **Nein** | – | kein Zugriff auf Geräte-Kontakte oder -Kalender | – |
+| Play-Kategorie → Typ                                                          | Erhoben?  | Pflicht/optional                             | Was genau                                                                                                                                        | Aufbewahrung                                        |
+| ----------------------------------------------------------------------------- | --------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| Personenbezogene Daten → **Name**                                             | Ja        | Pflicht (Benutzername), optional Anzeigename | Konto (`users`)                                                                                                                                  | bis zur Löschung des Kontos                         |
+| Personenbezogene Daten → **E-Mail-Adresse**                                   | Ja        | Pflicht                                      | Konto, Bestätigungs- und Passwort-Mails; Versandprotokoll gegen Missbrauch (`mail_log`, 1 Tag)                                                   | bis zur Löschung; unbestätigte Registrierungen 24 h |
+| Personenbezogene Daten → **Nutzer-IDs**                                       | Ja        | Pflicht                                      | interne Konto-ID, Sitzungen (Browser, System, letzte Aktivität – keine IP), Passkeys (öffentlicher Schlüssel)                                    | Sitzungen höchstens 30 Tage; sonst bis zur Löschung |
+| Nachrichten → **Andere In-App-Nachrichten**                                   | Ja        | Optional                                     | Nachrichten, Reaktionen, Umfragen, Termine, Lesestand je Kanal; nicht Ende-zu-Ende-verschlüsselt                                                 | bis gelöscht (Nachricht, Server, Konto)             |
+| Fotos und Videos → **Fotos**                                                  | Ja        | Optional                                     | Profilbild, Bilder in Nachrichten                                                                                                                | bis gelöscht                                        |
+| Fotos und Videos → **Videos**                                                 | Ja        | Optional                                     | Videodateien in Nachrichten; Videoanrufe laufen direkt zwischen den Geräten (**flüchtig**, nicht aufgezeichnet)                                  | Dateien bis gelöscht                                |
+| Audio → **Sprach- oder Tonaufnahmen**                                         | Ja        | Optional                                     | Sprachnachrichten (gespeichert, auf dem eigenen Server abgeschrieben, Text bei der Nachricht); Sprachkanäle/Anrufe **flüchtig**                  | bis gelöscht                                        |
+| Dateien und Dokumente                                                         | Ja        | Optional                                     | Dateien in Nachrichten                                                                                                                           | bis gelöscht                                        |
+| App-Aktivitäten → **Andere nutzergenerierte Inhalte**                         | Ja        | Optional                                     | Server, Kanäle, Rollen, Freundschaften, Status, Benachrichtigungs-Einstellungen, geplante Nachrichten                                            | bis gelöscht                                        |
+| App-Aktivitäten → **App-Interaktionen**                                       | Nein      | –                                            | keine Nutzungsanalyse                                                                                                                            | –                                                   |
+| App-Infos und Leistung → **Absturzprotokolle / Diagnosedaten**                | Nein      | –                                            | keine Fehler- oder Leistungsberichte an den Server; nur die Datenmenge über das TURN-Relay je Monat als Summe (`turn_usage`, ohne Personenbezug) | –                                                   |
+| Geräte- oder andere IDs                                                       | Ja (Push) | Optional                                     | Web-Push-Abo: Endpunkt beim Push-Dienst + Schlüssel des Browsers (`push_subscriptions`) – nur wenn Mitteilungen eingeschaltet sind               | bis ausgeschaltet / Konto gelöscht                  |
+| Standort                                                                      | **Nein**  | –                                            | –                                                                                                                                                | –                                                   |
+| Kontakte, Kalender, Finanzen, Gesundheit, Web-Verlauf, SMS, installierte Apps | **Nein**  | –                                            | kein Zugriff auf Geräte-Kontakte oder -Kalender                                                                                                  | –                                                   |
 
 **IP-Adresse:** nur kurz im Arbeitsspeicher für die Begrenzung von Anfragen; technische Server-Protokolle mit fester
 Höchstgröße, laufend überschrieben. Bei direkten Anrufen sehen die Gesprächspartner technisch bedingt die IP-Adresse.
@@ -90,12 +90,12 @@ Text und Bild, solange eine Nachricht sie nutzt – keine eigene Datenart im For
 
 ## 6. Weitere Punkte unter „App-Inhalte“
 
-| Formular | Antwort |
-|---|---|
-| Datenschutzerklärung | die öffentliche Datenschutzerklärung von disslxt (Produktseite, `sites/web/datenschutz.html`) – vorher um die Android-App ergänzen (docs/MOBIL.md, „Auto-Update“, Datenschutz) |
-| Werbung | Enthält keine Werbung |
-| App-Zugriff | „Alle oder einige Funktionen sind eingeschränkt“: ohne Konto geht nichts. Für die Prüfung ein Testkonto auf disslxt.slxt.org anlegen und die Zugangsdaten nur im Formular eintragen (nie im Repo) |
-| Zielgruppe | ab 16 bzw. 18 (disslxt richtet sich an Personen ab 14, mit Zustimmung der Eltern darunter – für Play nicht „für Kinder“ wählen, sonst gilt das Familienprogramm) |
-| Nachrichten-App, Regierungs-App, Finanzfunktionen, Gesundheit | Nein |
-| Kategorie im Store | „Kommunikation“ (Web-Manifest: social, communication) |
-| Kontakt-E-Mail | office@slxt.org (öffentlich sichtbar) |
+| Formular                                                      | Antwort                                                                                                                                                                                           |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Datenschutzerklärung                                          | die öffentliche Datenschutzerklärung von disslxt (Produktseite, `sites/web/datenschutz.html`) – vorher um die Android-App ergänzen (docs/MOBIL.md, „Auto-Update“, Datenschutz)                    |
+| Werbung                                                       | Enthält keine Werbung                                                                                                                                                                             |
+| App-Zugriff                                                   | „Alle oder einige Funktionen sind eingeschränkt“: ohne Konto geht nichts. Für die Prüfung ein Testkonto auf disslxt.slxt.org anlegen und die Zugangsdaten nur im Formular eintragen (nie im Repo) |
+| Zielgruppe                                                    | ab 16 bzw. 18 (disslxt richtet sich an Personen ab 14, mit Zustimmung der Eltern darunter – für Play nicht „für Kinder“ wählen, sonst gilt das Familienprogramm)                                  |
+| Nachrichten-App, Regierungs-App, Finanzfunktionen, Gesundheit | Nein                                                                                                                                                                                              |
+| Kategorie im Store                                            | „Kommunikation“ (Web-Manifest: social, communication)                                                                                                                                             |
+| Kontakt-E-Mail                                                | office@slxt.org (öffentlich sichtbar)                                                                                                                                                             |
