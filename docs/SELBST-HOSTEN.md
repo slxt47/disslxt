@@ -147,3 +147,14 @@ Lizenzschlüssel `DX-XXXXX-XXXXX-XXXXX-XXXXX` vom Lizenzdienst (<https://lizenz.
    Tags, signiert `SHA256SUMS` (`ssh-keygen -Y sign`, Namensraum `disslxt-server`), lädt
    `SHA256SUMS.sig` hoch und veröffentlicht den Release. Erst dann finden `get.sh` und
    `sudo disslxt update` die neue Version.
+
+## Testen
+
+- Hier: `backend/test/license.test.ts` (Lizenzdienst gegen einen Fake-Lizenzserver, Admin-Endpunkte,
+  `/api/instance`, Konfiguration), `backend/test/operator.test.ts` (Betreiber-Werkzeug),
+  `frontend/src/__tests__/selfHosting.test.tsx` (Lizenzblock, Rechtstexte).
+- Im Installer-Repo: `bash tests/inst-test.sh` (alle Abläufe mit Attrappen, ohne Netz) und
+  `bash tests/voll-test.sh ~/disslxt` – baut die Images aus diesem Quellcode und installiert sie in
+  einem Wegwerf-Container mit eigenem Docker wirklich: HTTPS, erstes Konto, Lizenz im Admin-Bereich,
+  Sicherung/Wiederherstellung, Update und automatischer Rückweg. Nie auf dem Server von
+  disslxt.slxt.org selbst installieren (der Installer bricht dort ab).
