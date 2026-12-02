@@ -14,7 +14,6 @@ on:
   workflow_dispatch: # manuell (Build-Probe, ohne Tag/Release; nur, wenn die Datei auf dem Standard-Branch liegt)
   push:
     tags: ['desktop-v*']
-    branches: [apps-desktop] # VORLÄUFIG: Probeläufe des Arbeitszweigs – vor dem Zusammenführen entfernen
 permissions:
   contents: read
 jobs:
