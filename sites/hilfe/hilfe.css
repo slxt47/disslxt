@@ -217,6 +217,42 @@
 .limits th {
   font-weight: 500;
 }
+/* Befehle zum Kopieren (Selbst hosten) */
+.befehl {
+  margin: 0 0 1em;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.tabelle {
+  overflow-x: auto;
+}
+.befehle {
+  width: 100%;
+  border-collapse: collapse;
+}
+.befehle th,
+.befehle td {
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.befehle th {
+  padding-right: 16px;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.befehle td {
+  color: var(--text-2);
+}
 #keine-treffer {
   padding: 40px 0;
   color: var(--text-3);

@@ -1,28 +1,32 @@
-/** Where the help, imprint and privacy policy live (separate static sites, see sites/). */
-export const SITE_URLS = {
-  help: 'https://disslxt-hilfe.slxt.org/',
-  about: 'https://disslxt-info.slxt.org/',
-  imprint: 'https://disslxt-info.slxt.org/impressum.html',
-  privacy: 'https://disslxt-info.slxt.org/datenschutz.html',
-  terms: 'https://disslxt-info.slxt.org/nutzungsbedingungen.html',
-} as const;
+import { SITE_URLS, useLegalUrls } from '../lib/instance';
 
-/** Small footer on the sign-in pages and in the settings: help, imprint, privacy policy, terms of use. */
+/** Where the help, imprint and privacy policy live (separate static sites, see sites/). */
+export { SITE_URLS };
+
+/** Small footer on the sign-in pages and in the settings: help, imprint, privacy policy, terms of use.
+ *  Auf selbst betriebenen Instanzen nur die Rechtstexte, die der Betreiber eingetragen hat. */
 export function LegalLinks({ className = 'legal-links' }: { className?: string }) {
+  const urls = useLegalUrls();
   return (
     <nav className={className} aria-label="Hilfe und Rechtliches" data-testid="legal-links">
-      <a href={SITE_URLS.help} target="_blank" rel="noreferrer">
+      <a href={urls.help} target="_blank" rel="noreferrer">
         Hilfe
       </a>
-      <a href={SITE_URLS.imprint} target="_blank" rel="noreferrer">
-        Impressum
-      </a>
-      <a href={SITE_URLS.privacy} target="_blank" rel="noreferrer">
-        Datenschutz
-      </a>
-      <a href={SITE_URLS.terms} target="_blank" rel="noreferrer">
-        Nutzungsbedingungen
-      </a>
+      {urls.imprint && (
+        <a href={urls.imprint} target="_blank" rel="noreferrer">
+          Impressum
+        </a>
+      )}
+      {urls.privacy && (
+        <a href={urls.privacy} target="_blank" rel="noreferrer">
+          Datenschutz
+        </a>
+      )}
+      {urls.terms && (
+        <a href={urls.terms} target="_blank" rel="noreferrer">
+          Nutzungsbedingungen
+        </a>
+      )}
     </nav>
   );
 }

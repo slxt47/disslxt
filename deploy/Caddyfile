@@ -1,22 +1,29 @@
 # disslxt reverse proxy behind a Cloudflare Tunnel: Cloudflare terminates HTTPS, cloudflared on
 # the host forwards to http://localhost:${HTTP_PORT}, which docker compose binds to 127.0.0.1 only.
 # Caddy serves the static SPA and forwards /api + /ws to the backend.
+#
+# Selbst gehostet (Image ghcr.io/slxt47/disslxt-web, Installer github.com/slxt47/disslxt-server):
+# dieselbe Datei, der Installer setzt nur Umgebungsvariablen – ohne sie gilt alles wie oben.
+#   DISSLXT_SITE             Domain (statt :80) → Caddy holt das Zertifikat selbst (Let's Encrypt)
+#   DISSLXT_CADDY_GLOBAL     globale Optionen statt „auto_https off“ (email …, admin off, …)
+#   DISSLXT_TRUSTED_PROXIES  leer = Caddy steht direkt im Internet, X-Forwarded-For zählt nicht
+#   DISSLXT_BACKEND          Adresse des Backends (Vorgabe backend:3000)
 {
 	# Plain HTTP only; TLS is Cloudflare's job.
-	auto_https off
+	{$DISSLXT_CADDY_GLOBAL:auto_https off}
 
 	servers {
 		# Requests arrive from cloudflared via the Docker bridge (a private address), with the real
 		# client appended to X-Forwarded-For by Cloudflare's edge. Strict mode reads it right to
 		# left, so entries a client puts in front of it are ignored. The port itself is loopback
 		# only, so nobody can reach Caddy without going through the tunnel.
-		trusted_proxies static private_ranges
+		{$DISSLXT_TRUSTED_PROXIES:trusted_proxies static private_ranges}
 		trusted_proxies_strict
 		client_ip_headers X-Forwarded-For
 	}
 }
 
-:80 {
+{$DISSLXT_SITE::80} {
 	encode zstd gzip
 
 	# Security headers for everything served from here (the API adds its own helmet headers too).
@@ -30,14 +37,36 @@
 	# The backend trusts X-Forwarded-For (TRUST_PROXY=true). Overwrite it with the single resolved
 	# client address so a client-supplied X-Forwarded-For can never reach the rate limiter.
 	handle /api/* {
-		reverse_proxy backend:3000 {
+		reverse_proxy {$DISSLXT_BACKEND:backend:3000} {
 			header_up X-Forwarded-For {client_ip}
 		}
 	}
 
 	handle /ws {
-		reverse_proxy backend:3000 {
+		reverse_proxy {$DISSLXT_BACKEND:backend:3000} {
 			header_up X-Forwarded-For {client_ip}
+		}
+	}
+
+	# Android-App (mobil/, docs/MOBIL.md „assetlinks.json“): Digital Asset Links, damit Chrome die signierte App ohne
+	# Adressleiste zeigt. ANDROID_CERT_SHA256 = SHA-256 des Signatur-Zertifikats (AB:CD:…, Großbuchstaben), bis zu drei
+	# Komma-getrennt (z. B. eigener Upload-Schlüssel und Play-App-Signatur). Leer oder ungültig: 404 statt der App-Seite.
+	# Test: sh mobil/scripts/assetlinks-test.sh
+	handle /.well-known/assetlinks.json {
+		map {env.ANDROID_CERT_SHA256} {android_sha256} {
+			"~^ *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *$" "\"${1}\""
+			"~^ *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *, *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *$" "\"${1}\",\"${2}\""
+			"~^ *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *, *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *, *([0-9A-F]{2}(?::[0-9A-F]{2}){31}) *$" "\"${1}\",\"${2}\",\"${3}\""
+			default ""
+		}
+		@ohne_android vars {android_sha256} ""
+		handle @ohne_android {
+			respond 404
+		}
+		handle {
+			header Content-Type application/json
+			header Cache-Control "public, max-age=300"
+			respond "[\{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":\{\"namespace\":\"android_app\",\"package_name\":\"org.slxt.disslxt.twa\",\"sha256_cert_fingerprints\":[{android_sha256}]\}\}]" 200
 		}
 	}
 

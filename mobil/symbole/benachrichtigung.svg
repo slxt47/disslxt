@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 16.5 40 40" width="512" height="512">
+  <!-- disslxt: Symbol für Benachrichtigungen der Android-App (kleines Symbol in der Statusleiste). Android nutzt nur die
+       Deckkraft und färbt selbst ein: die Chat-Blase des Logos (frontend/public/icons/icon.svg), weiß auf durchsichtig,
+       mit ausgespartem „d“. Bubblewrap rechnet daraus ic_notification_icon.png (mobil/scripts/twa-erzeugen.mjs). -->
+  <defs>
+    <mask id="d" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect x="0" y="0" width="64" height="64" fill="#fff"/>
+      <circle cx="30" cy="35" r="5.2" fill="none" stroke="#000" stroke-width="3.4"/>
+      <path d="M35.2 25.5v14.8" stroke="#000" stroke-width="3.4" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <path d="M22 20h20a7 7 0 0 1 7 7v13a7 7 0 0 1-7 7H29l-8 6v-6.3A7 7 0 0 1 15 40V27a7 7 0 0 1 7-7z" fill="#fff" mask="url(#d)"/>
+</svg>

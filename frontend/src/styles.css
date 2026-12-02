@@ -2127,6 +2127,31 @@ input[type='range']:focus {
   background: var(--danger);
 }
 
+/* Lizenz selbst installierter Server (Admin-Bereich); Hinweis farbig, wenn etwas zu tun ist. */
+.license-status {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--separator);
+  border-radius: 12px;
+}
+.license-status h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.license-status[data-warn='true'] {
+  border-color: var(--warning-text);
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.license-status[data-warn='true'] .settings-hint,
+.license-status[data-warn='true'] .muted {
+  color: inherit;
+}
+.license-status .dialog-actions {
+  justify-content: flex-start;
+}
+
 .sidebar-note {
   margin-top: 6px;
   padding: 0 2px;

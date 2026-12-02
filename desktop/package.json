@@ -1,0 +1,117 @@
+{
+  "name": "disslxt-desktop",
+  "productName": "disslxt",
+  "version": "1.0.1",
+  "description": "disslxt – Chat für Communities: Desktop-App (Electron-Hülle um disslxt.slxt.org)",
+  "license": "UNLICENSED",
+  "author": "slxt <fneubauer@slxt.org>",
+  "homepage": "https://disslxt-info.slxt.org",
+  "private": true,
+  "main": "src/main.js",
+  "desktopName": "disslxt.desktop",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "bauen:linux": "electron-builder --linux AppImage deb --arm64 --x64 --publish never",
+    "bauen:win": "electron-builder --win nsis zip --x64 --arm64 --publish never",
+    "bauen:mac": "electron-builder --mac dmg zip --x64 --arm64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11",
+    "js-yaml": "4.3.2"
+  },
+  "devDependencies": {
+    "electron": "45.3.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.slxt.disslxt",
+    "productName": "disslxt",
+    "copyright": "© slxt",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "npmRebuild": false,
+    "icon": "src/icon.png",
+    "protocols": [
+      {
+        "name": "disslxt-Link",
+        "schemes": [
+          "disslxt"
+        ]
+      }
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://github.com/slxt47/disslxt/releases/latest/download/"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network;InstantMessaging;Chat",
+      "maintainer": "slxt <fneubauer@slxt.org>",
+      "synopsis": "Chat für Communities – als Desktop-App",
+      "executableName": "disslxt",
+      "artifactName": "disslxt-${version}-linux-${arch}.${ext}",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libasound2t64 | libasound2"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "artifactName": "disslxt-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.social-networking",
+      "identity": "-",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSCameraUsageDescription": "disslxt braucht die Kamera für Videoanrufe und Video in Sprachkanälen.",
+        "NSMicrophoneUsageDescription": "disslxt braucht das Mikrofon für Sprachkanäle, Anrufe und Sprachnachrichten."
+      },
+      "artifactName": "disslxt-${version}-mac-${arch}.${ext}"
+    }
+  }
+}

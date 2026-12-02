@@ -1,0 +1,188 @@
+# Android-App (Trusted Web Activity, mobil/android/): bei Tags android-v* bzw. von Hand („Run workflow“).
+# Immer: Unit-Tests (testDebugUnitTest, Logik des Selbst-Updates), Debug-APK (Artefakt), Test der Regel für
+# /.well-known/assetlinks.json in deploy/Caddyfile, das unsignierte Release-APK (assembleRelease, zipalign geprüft,
+# Artefakt) und eine Probe von mobil/scripts/release-signieren.sh mit einem Wegwerf-Schlüssel.
+# Signiert wird hier NIE: Der Upload-Schlüssel liegt nur auf dem Server, GitHub bekommt keine Signatur-Secrets.
+# Bei Tags android-v* legt der Job „release“ nur einen ENTWURF „disslxt Android <version>“ mit
+# disslxt-<version>-unsigned.apk an, immer mit --latest=false („Latest“ gehört der Desktop-App). Signiert und
+# veröffentlicht wird auf dem Server: `sh mobil/scripts/release-signieren.sh <version>` (disslxt-<version>.apk +
+# SHA256SUMS). Unsignierte oder Debug-APKs werden nie veröffentlicht. Kein Upload in den Play Store. Siehe docs/MOBIL.md.
+name: Android
+on:
+  workflow_dispatch: # manuell (Build-Probe, ohne Tag/Release)
+  push:
+    tags: ['android-v*']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.name }}
+      unsigniert_sha256: ${{ steps.unsigniert.outputs.sha256 }}
+    defaults:
+      run: { working-directory: mobil/android }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+        with: { packages: 'platforms;android-36 build-tools;36.0.0' }
+      - name: Version prüfen (versionCode aus versionName, Tag == versionName)
+        id: version
+        run: |
+          ver="$(sed -n 's/^ *versionName "\(.*\)".*/\1/p' app/build.gradle)"
+          code="$(sed -n 's/^ *versionCode \([0-9][0-9]*\).*/\1/p' app/build.gradle)"
+          echo "versionName $ver, versionCode $code"
+          echo "$ver" | grep -Eq '^[0-9]+\.[0-9]{1,2}\.[0-9]{1,2}$' || { echo "::error::versionName $ver: erwartet X.Y.Z mit Y, Z < 100"; exit 1; }
+          soll=$(echo "$ver" | awk -F. '{ print $1*10000 + $2*100 + $3 }')
+          [ "$code" = "$soll" ] || { echo "::error::versionCode $code passt nicht zu versionName $ver (erwartet $soll)"; exit 1; }
+          tm="$(sed -n 's/^ *"appVersionName": "\(.*\)",*$/\1/p' twa-manifest.json)"
+          [ "$tm" = "$ver" ] || { echo "::error::twa-manifest.json appVersionName $tm passt nicht zu versionName $ver"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ]; then   # bei manueller Build-Probe ohne Tag entfällt der Vergleich
+            tag="${GITHUB_REF_NAME#android-v}"
+            [ "$tag" = "$ver" ] || { echo "::error::Tag $tag passt nicht zu versionName $ver"; exit 1; }
+          fi
+          echo "name=$ver" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Gradle-Wrapper prüfen
+        uses: gradle/actions/wrapper-validation@v4
+      - name: Unit-Tests und Debug-APK
+        run: chmod +x gradlew && ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Testbericht
+        if: always()
+        run: |
+          shopt -s nullglob
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do
+            sed -n 's/.*<testsuite name="\([^"]*\)" tests="\([0-9]*\)" skipped="\([0-9]*\)" failures="\([0-9]*\)" errors="\([0-9]*\)".*/\1: \2 Tests, \4 Fehlschläge, \5 Fehler/p' "$f"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Debug-APK prüfen, Fingerabdruck
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          [ -s "$apk" ] || { echo "::error::app-debug.apk fehlt"; ls -R app/build/outputs; exit 1; }
+          # signiert mit dem Debug-Schlüssel, den Gradle in diesem Lauf frisch anlegt (~/.android/debug.keystore)
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/debug-certs.txt"
+          fp="$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/debug-certs.txt" | head -n1 \
+                | tr 'a-f' 'A-F' | sed 's/../&:/g; s/:$//')"
+          echo "$fp" | grep -Eq '^([0-9A-F]{2}:){31}[0-9A-F]{2}$' || { echo "::error::Fingerabdruck des Debug-APK nicht lesbar"; exit 1; }
+          echo "Debug-APK: SHA-256 des Debug-Zertifikats \`$fp\` (nur zum Ausprobieren, mit Adressleiste)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: disslxt-android-debug
+          path: mobil/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: assetlinks.json-Regel in deploy/Caddyfile testen
+        working-directory: .
+        run: |
+          sh mobil/scripts/assetlinks-test.sh
+          echo "assetlinks.json (deploy/Caddyfile): alle Fälle bestanden" >> "$GITHUB_STEP_SUMMARY"
+
+      # ---- Release-APK: unsigniert, signiert wird auf dem Server ----
+      - name: Release-APK bauen (unsigniert)
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Unsigniertes APK prüfen (zipalign)
+        id: unsigniert
+        run: |
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          [ -s "$apk" ] || { echo "::error::app-release-unsigned.apk fehlt"; ls -R app/build/outputs; exit 1; }
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$apk" || { echo "::error::$apk ist nicht ausgerichtet"; exit 1; }
+          if "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$apk" > /dev/null 2>&1; then
+            echo "::error::$apk ist signiert – erwartet unsigniert"; exit 1
+          fi
+          sha="$(sha256sum "$apk" | cut -d' ' -f1)"
+          echo "sha256=$sha" >> "$GITHUB_OUTPUT"
+          echo "Unsigniertes Release-APK (zipalign ok): SHA-256 \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: disslxt-android-release-unsigned-${{ steps.version.outputs.name }}
+          path: mobil/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 90
+      - name: Signier-Skript proben (Wegwerf-Schlüssel, ohne GitHub)
+        working-directory: .
+        run: |
+          set -euo pipefail
+          # Wie auf dem Server, nur mit einem frisch erzeugten Schlüssel: Build-Tools laden und gegen die festen
+          # Prüfsummen prüfen, in Docker signieren, zipalign (x86_64) + Java-Prüfung, Fingerabdruck vergleichen.
+          probe="$RUNNER_TEMP/probe-geheim"
+          mkdir -m 700 "$probe"
+          pw="$(openssl rand -hex 24)"
+          printf 'DISSLXT_KEYSTORE_PASSWORT=%s\nDISSLXT_KEY_PASSWORT=%s\nDISSLXT_KEY_ALIAS=disslxt\n' "$pw" "$pw" > "$probe/passwoerter.env"
+          DISSLXT_KEYSTORE_PASSWORT="$pw" keytool -genkeypair -noprompt -keystore "$probe/upload.jks" -storetype PKCS12 \
+            -alias disslxt -keyalg RSA -keysize 2048 -validity 2 -dname "CN=disslxt Probe" \
+            -storepass:env DISSLXT_KEYSTORE_PASSWORT -keypass:env DISSLXT_KEYSTORE_PASSWORT > /dev/null 2>&1
+          DISSLXT_KEYSTORE_PASSWORT="$pw" keytool -list -v -keystore "$probe/upload.jks" -storepass:env DISSLXT_KEYSTORE_PASSWORT \
+            -alias disslxt | sed -n 's/^[[:space:]]*SHA256:[[:space:]]*//p' | head -n1 > "$probe/fingerabdruck.txt"
+          unset pw
+          DISSLXT_ANDROID_GEHEIM="$probe" DISSLXT_ANDROID_CACHE="$RUNNER_TEMP/disslxt-cache" \
+            sh mobil/scripts/release-signieren.sh --probe \
+            mobil/android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/probe.apk"
+          # unabhängig gegenprüfen: apksigner des SDK, genau dieser Schlüssel
+          fp="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$RUNNER_TEMP/probe.apk" \
+                | sed -n 's/.*certificate SHA-256 digest: //p' | head -n1 | tr 'a-f' 'A-F')"
+          [ "$fp" = "$(tr -d ':\n' < "$probe/fingerabdruck.txt")" ] || { echo "::error::Probe-APK nicht mit dem Probe-Schlüssel signiert"; exit 1; }
+          "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$RUNNER_TEMP/probe.apk"
+          rm -rf "$probe" "$RUNNER_TEMP/probe.apk"
+          echo "release-signieren.sh --probe: ok (Wegwerf-Schlüssel)" >> "$GITHUB_STEP_SUMMARY"
+
+  # GitHub-Release nur bei Tags android-v*: ein ENTWURF mit dem unsignierten APK, immer --latest=false. Der Server
+  # signiert und veröffentlicht (mobil/scripts/release-signieren.sh). Läuft der Job erneut, ersetzt er Datei und Notiz
+  # des Entwurfs; ein schon veröffentlichtes Release fasst er nicht an.
+  release:
+    needs: apk
+    if: startsWith(github.ref, 'refs/tags/android-v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VER: ${{ needs.apk.outputs.version }}
+    steps:
+      - name: Unsigniertes APK laden
+        uses: actions/download-artifact@v4
+        with:
+          name: disslxt-android-release-unsigned-${{ needs.apk.outputs.version }}
+          path: geladen
+      - name: Datei und Notiz
+        env:
+          UNSIGNIERT_SHA256: ${{ needs.apk.outputs.unsigniert_sha256 }}
+        run: |
+          set -euo pipefail
+          echo "$VER" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Version '$VER' ist nicht X.Y.Z"; exit 1; }
+          mapfile -t apks < <(find geladen -name '*.apk')
+          [ "${#apks[@]}" -eq 1 ] || { echo "::error::erwartet genau ein APK, gefunden: ${apks[*]:-keins}"; exit 1; }
+          mkdir release
+          cp "${apks[0]}" "release/disslxt-$VER-unsigned.apk"
+          ist="$(sha256sum "release/disslxt-$VER-unsigned.apk" | cut -d' ' -f1)"
+          [ "$ist" = "$UNSIGNIERT_SHA256" ] || { echo "::error::SHA-256 des unsignierten APK weicht vom Build ab"; exit 1; }
+          {
+            echo "**Entwurf – wird auf dem Server signiert.** Das unsignierte Release-APK aus diesem Lauf"
+            echo "(\`disslxt-$VER-unsigned.apk\`, SHA-256 \`$ist\`) lässt sich nicht installieren."
+            echo
+            echo "Auf dem Server: \`sh mobil/scripts/release-signieren.sh $VER\` – signiert mit dem Upload-Schlüssel,"
+            echo "lädt \`disslxt-$VER.apk\` + \`SHA256SUMS\` hoch, setzt die Notizen aus \`mobil/RELEASE-NOTES.md\` und"
+            echo "veröffentlicht. Lauf: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/notizen.md"
+      - name: Entwurf anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          [ "$tag" = "android-v$VER" ] || { echo "::error::Tag $tag passt nicht zu $VER"; exit 1; }
+          titel="disslxt Android $VER"
+          datei="release/disslxt-$VER-unsigned.apk"
+          # draft: true/false, leer = gibt es nicht (die Liste enthält mit contents: write auch Entwürfe)
+          draft="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .draft" | head -n1)"
+          if [ "$draft" = false ]; then
+            echo "::error::$tag ist schon veröffentlicht – das unsignierte APK wird dort nicht abgelegt"; exit 1
+          elif [ "$draft" = true ]; then
+            echo "::notice::Entwurf $tag gibt es schon – unsigniertes APK und Notiz werden ersetzt"
+            gh release upload "$tag" "$datei" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$tag" --title "$titel" --notes-file "$RUNNER_TEMP/notizen.md" --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$tag" "$datei" --draft --latest=false --title "$titel" \
+              --notes-file "$RUNNER_TEMP/notizen.md" --verify-tag --repo "$GITHUB_REPOSITORY"
+          fi
+          echo "::notice::Entwurf $tag angelegt – auf dem Server: sh mobil/scripts/release-signieren.sh $VER"
+          echo "Entwurf: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases (Tag $tag)" >> "$GITHUB_STEP_SUMMARY"

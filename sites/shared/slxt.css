@@ -270,6 +270,10 @@ kbd {
   hyphens: auto;
   overflow-wrap: break-word;
 }
+/* Sprungziele (z. B. datenschutz.html#apps) nicht unter der festen Kopfzeile */
+.legal [id] {
+  scroll-margin-top: 72px;
+}
 .legal h1 {
   font-size: clamp(1.625rem, 7.2vw, 2.75rem);
 }
@@ -506,7 +510,7 @@ body > :is(header, main, footer, div:not(.himmel)) {
   }
 }
 /* Links im Fließtext: unterstrichen, nicht nur farbig (WCAG 1.4.1) */
-:is(p, td, .legal li) a:not(.btn) {
+:is(p, td, .legal li, .topic li) a:not(.btn) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;

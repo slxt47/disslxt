@@ -203,6 +203,46 @@ export interface StatusEntryDto {
   ms: number | null;
 }
 
+/**
+ * Lizenzstatus einer selbst installierten Instanz (nur für Admins). Ohne DISSLXT_LIZENZ – wie auf
+ * disslxt.slxt.org – ist `active` false und alles andere leer. Ein ungültiger Status sperrt nichts:
+ * disslxt läuft weiter, nur Updates über den Installer sind dann gesperrt.
+ */
+export interface LicenseStatusDto {
+  active: boolean;
+  valid: boolean;
+  /** 'ok', 'pending' (noch nicht geprüft), 'network' (Lizenzserver nicht erreichbar) oder der
+   *  Grund des Lizenzservers ('abgelaufen', 'gesperrt', 'unbekannt', 'zu_viele_server', …). */
+  reason: string;
+  /** Schlüssel gekürzt (DX-AB…CDEFG), nie vollständig. */
+  key: string | null;
+  /** Lizenznehmer laut Lizenzserver. */
+  name: string | null;
+  validUntil: string | null;
+  daysLeft: number | null;
+  checkedAt: string | null;
+  /** Die letzte Prüfung erreichte den Lizenzserver nicht (es gilt das letzte Ergebnis). */
+  unreachable: boolean;
+  /** Begründung des Lizenzservers bei Ablehnung (Deutsch / Englisch). */
+  message: string | null;
+  messageEn: string | null;
+  /** Hinweis zeigen: ungültig, nicht erreichbar oder läuft in höchstens 30 Tagen ab. */
+  warn: boolean;
+  /** Wo man eine Lizenz anfragt bzw. verlängert. */
+  requestUrl: string;
+  version: string;
+}
+
+/** Öffentliche Angaben zur Instanz (ohne Anmeldung): Version und Rechtstexte des Betreibers. */
+export interface InstanceDto {
+  version: string;
+  /** Mit dem Installer selbst betrieben (DISSLXT_LIZENZ gesetzt). */
+  selfHosted: boolean;
+  /** Eigene Rechtstexte des Betreibers; null = nicht eingetragen. Auf einer selbst betriebenen
+   *  Instanz zeigt die App dann keinen Link (die Texte von disslxt.slxt.org gelten dort nicht). */
+  legal: { imprint: string | null; privacy: string | null; terms: string | null };
+}
+
 export type RsvpAnswer = 'yes' | 'maybe' | 'no';
 
 /** An event in the chat: when, and who answered what. */

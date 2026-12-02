@@ -6,18 +6,18 @@
     <title>Hilfe – disslxt</title>
     <meta
       name="description"
-      content="Die Hilfe zu disslxt: Konto anlegen, Server und Kanäle, Freunde und Gruppen, Anrufe, Bilder und GIFs, Status und Mitteilungen – Schritt für Schritt erklärt."
+      content="Die Hilfe zu disslxt: Konto anlegen, Server und Kanäle, Freunde und Gruppen, Anrufe, Bilder und GIFs, Status und Mitteilungen, Apps und Updates, disslxt selbst hosten – Schritt für Schritt erklärt."
     />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0e2a" />
-    <script src="/_/modus.js?v=4"></script>
+    <script src="/_/modus.js?v=6"></script>
     <link rel="icon" href="/_/hilfe-icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/_/hilfe-favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/_/hilfe-apple-touch-icon.png" />
-    <link rel="stylesheet" href="/_/slxt.css?v=5" />
-    <link rel="stylesheet" href="/hilfe.css?v=5" />
+    <link rel="stylesheet" href="/_/slxt.css?v=6" />
+    <link rel="stylesheet" href="/hilfe.css?v=6" />
     <script src="/_/himmel.js?v=1" defer></script>
-    <script src="/_/site.js" defer></script>
+    <script src="/_/site.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip" href="#themen">Zu den Themen springen</a>
@@ -65,6 +65,8 @@
           <a href="#server-erstellen">Server erstellen</a>
           <a href="#freunde">Freunde finden</a>
           <a href="#anrufe">Anrufen</a>
+          <a href="#desktop-app">Apps &amp; Updates</a>
+          <a href="#selbst-hosten">Selbst hosten</a>
           <a href="#passwort">Passwort vergessen</a>
         </nav>
       </div>
@@ -75,8 +77,15 @@
         <h2>Erste Schritte</h2>
         <ul>
           <li><a href="#konto">Konto anlegen</a></li>
-          <li><a href="#app">Als App installieren</a></li>
+          <li><a href="#app">Auf den Home-Bildschirm</a></li>
           <li><a href="#ueberblick">Der Bildschirm</a></li>
+        </ul>
+        <h2>Apps</h2>
+        <ul>
+          <li><a href="#desktop-app">Desktop-App</a></li>
+          <li><a href="#android-app">Android-App</a></li>
+          <li><a href="#updates">Automatische Updates</a></li>
+          <li><a href="#updates-datenschutz">Updates und Datenschutz</a></li>
         </ul>
         <h2>Server</h2>
         <ul>
@@ -145,6 +154,18 @@
           <li><a href="#konto-loeschen">Konto löschen</a></li>
           <li><a href="#probleme">Wenn etwas nicht klappt</a></li>
         </ul>
+        <h2>Selbst hosten</h2>
+        <ul>
+          <li><a href="#selbst-hosten">Überblick</a></li>
+          <li><a href="#lizenz">Lizenzschlüssel</a></li>
+          <li><a href="#installieren">Installieren</a></li>
+          <li><a href="#verwalten">Der Befehl disslxt</a></li>
+          <li><a href="#aktualisieren">Aktualisieren</a></li>
+          <li><a href="#sichern">Sichern &amp; Wiederherstellen</a></li>
+          <li><a href="#deinstallieren">Deinstallieren</a></li>
+          <li><a href="#selbst-probleme">Wenn es hakt</a></li>
+          <li><a href="#nach-hause">Was dein Server sendet</a></li>
+        </ul>
       </aside>
 
       <main id="themen">
@@ -173,10 +194,10 @@
             </p>
           </article>
           <article class="topic" id="app">
-            <h3><span class="ico" aria-hidden="true">📲</span>Als App installieren</h3>
+            <h3><span class="ico" aria-hidden="true">📲</span>Auf den Home-Bildschirm</h3>
             <p>
-              disslxt läuft im Browser – als App auf dem Home-Bildschirm startet es aber im Vollbild
-              und kann dir Mitteilungen schicken.
+              disslxt läuft im Browser – auf dem Home-Bildschirm startet es aber im Vollbild wie
+              eine App und kann dir Mitteilungen schicken. Dafür musst du nichts herunterladen.
             </p>
             <ul>
               <li>
@@ -194,6 +215,12 @@
                 in der Adressleiste klicken.
               </li>
             </ul>
+            <p class="tip">
+              Lieber eine richtige App? Für Windows, macOS, Linux und Android gibt es sie zum
+              Herunterladen – siehe <a href="#desktop-app">Desktop-App</a> und
+              <a href="#android-app">Android-App</a>. Fürs iPhone bleibt der Home-Bildschirm der
+              Weg.
+            </p>
           </article>
           <article class="topic" id="ueberblick">
             <h3><span class="ico" aria-hidden="true">🧭</span>Der Bildschirm</h3>
@@ -232,6 +259,139 @@
                 alt="Der disslxt-Bildschirm: links Server und Kanäle, in der Mitte das Gespräch mit Umfrage und Termin, rechts die Mitglieder"
               />
             </figure>
+          </article>
+        </section>
+
+        <section class="topic-group">
+          <h2>Apps</h2>
+          <article class="topic" id="desktop-app">
+            <h3>
+              <span class="ico" aria-hidden="true">💻</span>Desktop-App (Windows, macOS, Linux)
+            </h3>
+            <p>
+              Die Desktop-App ist disslxt in einem eigenen Fenster, mit Symbol in der Taskleiste
+              bzw. Menüleiste. Du findest sie auf GitHub unter
+              <a href="https://github.com/slxt47/disslxt/releases?q=desktop-v&amp;expanded=true"
+                >Releases „desktop-v…“</a
+              >
+              – nimm die neueste Version und dort unter <span class="ui">Assets</span> die Datei für
+              dein System:
+            </p>
+            <ul>
+              <li>
+                <strong>Windows:</strong> <code>.exe</code> (Installer) oder <code>.zip</code>
+                (entpacken und starten).
+              </li>
+              <li>
+                <strong>macOS:</strong> <code>.dmg</code> für Apple-Chip (<code>arm64</code>) oder
+                Intel (<code>x64</code>). Öffnen und disslxt in den Ordner
+                <span class="ui">Programme</span> ziehen.
+              </li>
+              <li>
+                <strong>Linux:</strong> <code>.AppImage</code> (ausführbar machen und starten) oder
+                <code>.deb</code> für Debian und Ubuntu (<code
+                  >sudo apt install ./disslxt_….deb</code
+                >).
+              </li>
+            </ul>
+            <p>
+              Die Apps sind nicht mit einem gekauften Zertifikat signiert. Darum warnt dein System
+              beim ersten Start:
+            </p>
+            <ul>
+              <li>
+                <strong>Windows:</strong> bei „Der Computer wurde durch Windows geschützt“ auf
+                <span class="ui">Weitere Informationen</span> und dann
+                <span class="ui">Trotzdem ausführen</span>.
+              </li>
+              <li>
+                <strong>macOS:</strong> meldet macOS, die App könne nicht geprüft werden, öffne
+                <span class="ui">Systemeinstellungen → Datenschutz &amp; Sicherheit</span> und
+                klicke unten bei disslxt auf <span class="ui">Dennoch öffnen</span>.
+              </li>
+            </ul>
+            <p class="tip">
+              Lade die Apps nur von <code>github.com/slxt47/disslxt</code> – Links dorthin stehen
+              auf der <a href="https://disslxt-info.slxt.org/#apps">Produktseite</a>. Nach der
+              Installation kommen Updates von selbst.
+            </p>
+          </article>
+          <article class="topic" id="android-app">
+            <h3><span class="ico" aria-hidden="true">🤖</span>Android-App</h3>
+            <p>
+              Die Android-App gibt es nicht im Play Store, sondern als Datei
+              <code>disslxt-X.Y.Z.apk</code> unter
+              <a href="https://github.com/slxt47/disslxt/releases?q=android-v&amp;expanded=true"
+                >Releases „android-v…“</a
+              >.
+            </p>
+            <ol>
+              <li>Die APK-Datei der neuesten Version auf dem Handy herunterladen.</li>
+              <li>
+                Antippen. Fragt Android nach, erlaube deinem Browser bzw. Dateimanager
+                <span class="ui">Unbekannte Apps installieren</span> und geh zurück.
+              </li>
+              <li>
+                <span class="ui">Installieren</span> tippen und disslxt öffnen – es läuft im
+                Vollbild.
+              </li>
+            </ol>
+            <p>
+              Alle Versionen sind mit demselben Schlüssel signiert. Darum installiert sich jedes
+              Update über die alte Version, und deine Anmeldung bleibt erhalten.
+            </p>
+          </article>
+          <article class="topic" id="updates">
+            <h3><span class="ico" aria-hidden="true">🔄</span>Automatische Updates</h3>
+            <p><strong>Desktop-App:</strong></p>
+            <ul>
+              <li>
+                Sie schaut 30 Sekunden nach dem Start und danach alle 6 Stunden nach einer neuen
+                Version, lädt sie im Hintergrund und installiert sie, wenn du die App beendest.
+              </li>
+              <li>
+                Im Menü des Symbols (Taskleiste bzw. Menüleiste) findest du
+                <span class="ui">Nach Updates suchen…</span> und den Schalter
+                <span class="ui">Automatisch aktualisieren</span>.
+              </li>
+              <li>
+                <strong>macOS:</strong> Updates gehen nur, wenn disslxt im Ordner
+                <span class="ui">Programme</span> liegt. Nach einem Update fragt macOS einmal nach
+                dem Schlüsselbund-Eintrag „disslxt Safe Storage“ – wähle
+                <span class="ui">Immer erlauben</span>, sonst musst du dich neu anmelden.
+              </li>
+              <li>
+                <strong>.deb und ZIP:</strong> Hier meldet die App nur, dass es eine neue Version
+                gibt. Lade sie dann wie beim ersten Mal herunter und installiere sie darüber.
+              </li>
+            </ul>
+            <p><strong>Android-App:</strong></p>
+            <ul>
+              <li>
+                Sie schaut etwa zweimal am Tag nach. Im WLAN lädt sie ein neues Update schon vorher
+                herunter.
+              </li>
+              <li>
+                Dann fragt sie: <span class="ui">Jetzt aktualisieren</span> oder
+                <span class="ui">Später</span>. Vor der Installation prüft sie Prüfsumme und
+                Signatur; zum Schluss bestätigst du im Dialog von Android.
+              </li>
+            </ul>
+          </article>
+          <article class="topic" id="updates-datenschutz">
+            <h3><span class="ico" aria-hidden="true">🕵️</span>Updates und Datenschutz</h3>
+            <p>
+              Für Updates fragen die Apps nur bei GitHub nach (<code>api.github.com</code>,
+              <code>github.com</code> und die Download-Server von GitHub), wo die Apps liegen.
+              GitHub sieht dabei wie bei jedem Abruf deine IP-Adresse – aber kein Konto und keine
+              Gerätekennung. Wir selbst bekommen davon nichts mit.
+            </p>
+            <p>
+              In der Desktop-App kannst du automatische Updates mit dem Schalter
+              <span class="ui">Automatisch aktualisieren</span> ausschalten. Mehr in der
+              <a href="https://disslxt-info.slxt.org/datenschutz.html#apps">Datenschutzerklärung</a
+              >.
+            </p>
           </article>
         </section>
 
@@ -1279,9 +1439,243 @@
               </li>
               <li>
                 <strong>Neue Version wird nicht angezeigt:</strong> Die App schließen und neu
-                öffnen.
+                öffnen. In der Desktop-App hilft <span class="ui">Nach Updates suchen…</span> im
+                Menü des Symbols.
               </li>
             </ul>
+          </article>
+        </section>
+
+        <section class="topic-group">
+          <h2>Selbst hosten</h2>
+          <article class="topic" id="selbst-hosten">
+            <h3><span class="ico" aria-hidden="true">🖥️</span>disslxt auf deinem Server</h3>
+            <p>
+              Du kannst disslxt auf deinem eigenen Linux-Server betreiben – für dich, deine Familie,
+              deinen Verein oder deine Firma. Ein Installer richtet alles ein: disslxt, Datenbank
+              und HTTPS mit automatischem Zertifikat. Danach verwaltest du den Server mit dem Befehl
+              <code>disslxt</code>.
+            </p>
+            <p>Das brauchst du:</p>
+            <ul>
+              <li>einen Linux-Server mit x86_64 oder arm64 und Root-Zugang per SSH,</li>
+              <li>Docker mit Compose v2 – fehlt es, bietet der Installer an, es einzurichten,</li>
+              <li>
+                eine Domain, z. B. <code>chat.example.org</code>, deren DNS-Eintrag auf den Server
+                zeigt,
+              </li>
+              <li>offene Ports 80 und 443 (auch in der Firewall deines Hosters),</li>
+              <li>einen kostenlosen <a href="#lizenz">Lizenzschlüssel</a>,</li>
+              <li>optional einen Mailserver (SMTP) für Bestätigungs- und Passwort-Mails.</li>
+            </ul>
+            <p class="tip">
+              Wer disslxt selbst betreibt, ist für die Daten auf seinem Server verantwortlich und
+              braucht eigene Rechtstexte (Impressum, Datenschutzerklärung).
+            </p>
+          </article>
+          <article class="topic" id="lizenz">
+            <h3><span class="ico" aria-hidden="true">🎫</span>Lizenzschlüssel</h3>
+            <p>
+              Den Schlüssel fragst du kostenlos auf
+              <a href="https://lizenz.slxt.dev/?produkt=disslxt">lizenz.slxt.dev</a> an. Er kommt
+              per E-Mail und sieht so aus: <code>DX-XXXXX-XXXXX-XXXXX-XXXXX</code>.
+            </p>
+            <ul>
+              <li>Der Installer prüft ihn sofort – mit ungültigem Schlüssel bricht er ab.</li>
+              <li>
+                Vor jedem Update wird er wieder geprüft. Einen neuen Schlüssel trägst du mit
+                <code>sudo disslxt lizenz DX-…</code> ein; ohne Schlüssel zeigt der Befehl den
+                aktuellen Stand.
+              </li>
+              <li>
+                <strong>Läuft der Schlüssel ab, läuft disslxt weiter.</strong> Nur Updates sind
+                gesperrt, bis du einen gültigen Schlüssel einträgst.
+              </li>
+              <li>
+                Ist der Lizenzdienst gerade nicht erreichbar, gilt das letzte gültige Ergebnis noch
+                14 Tage – ein Ausfall bei uns hält dein Update also nicht auf.
+              </li>
+              <li>Im Verwaltungsbereich von disslxt sehen Admins den Stand der Lizenz.</li>
+            </ul>
+            <p>
+              disslxt steht ab Version 1.0.0 unter der Elastic License 2.0: selbst betreiben und für
+              eigene Zwecke anpassen ist erlaubt. Nicht erlaubt ist, disslxt Dritten als gehosteten
+              Dienst anzubieten oder die Lizenzprüfung zu umgehen oder zu entfernen. Mehr in den
+              <a href="https://disslxt-info.slxt.org/nutzungsbedingungen.html#selbst-hosten"
+                >Nutzungsbedingungen</a
+              >.
+            </p>
+          </article>
+          <article class="topic" id="installieren">
+            <h3><span class="ico" aria-hidden="true">📦</span>Installieren</h3>
+            <ol>
+              <li>
+                Den DNS-Eintrag deiner Domain auf den Server zeigen lassen und warten, bis er
+                ankommt.
+              </li>
+              <li>Per SSH auf dem Server anmelden und diesen Befehl einfügen:</li>
+            </ol>
+            <pre
+              class="befehl"
+            ><code>curl -fsSL https://disslxt-info.slxt.org/get.sh | sudo bash -s -- --lizenz DX-XXXXX-XXXXX-XXXXX-XXXXX</code></pre>
+            <ol start="3">
+              <li>
+                Die Fragen beantworten – Domain, E-Mail-Adresse für das Zertifikat, erstes
+                Admin-Konto und, wenn du willst, den Mailserver.
+              </li>
+              <li>
+                <code>https://</code> plus deine Domain öffnen und mit der Admin-Adresse
+                registrieren.
+              </li>
+            </ol>
+            <p>
+              <code>get.sh</code> holt immer das neueste Release von
+              <a href="https://github.com/slxt47/disslxt-server">github.com/slxt47/disslxt-server</a
+              >, prüft Signatur und Prüfsumme und startet erst dann die Installation. Die fertigen
+              Images kommen von <code>ghcr.io</code>.
+            </p>
+            <p class="tip">
+              Lieber nicht <code>curl | bash</code>? Lade das Release selbst von GitHub, prüfe es
+              und starte den Installer darin von Hand. Wie das geht, steht in der README des Repos.
+            </p>
+          </article>
+          <article class="topic" id="verwalten">
+            <h3><span class="ico" aria-hidden="true">⌨️</span>Der Befehl disslxt</h3>
+            <p>Nach der Installation verwaltest du alles mit <code>sudo disslxt …</code>:</p>
+            <div class="tabelle">
+              <table class="befehle">
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>status</code></th>
+                    <td>Version, Lizenz und ob alle Dienste laufen</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>update</code></th>
+                    <td>Lizenz prüfen, neue Version laden, vorher sichern, aktualisieren</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>backup</code></th>
+                    <td>Jetzt eine Sicherung anlegen</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>restore</code></th>
+                    <td>Eine Sicherung zurückspielen (ohne Datei: Liste der Sicherungen)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>logs</code></th>
+                    <td>Protokolle der Dienste ansehen</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>neustart</code></th>
+                    <td>Alle Dienste neu starten</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>lizenz</code></th>
+                    <td>Lizenz anzeigen oder einen neuen Schlüssel eintragen</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>admin</code></th>
+                    <td>Ein Konto zum Admin machen und freischalten – auch ohne Mailserver</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>uninstall</code></th>
+                    <td>disslxt entfernen</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="topic" id="aktualisieren">
+            <h3><span class="ico" aria-hidden="true">⬆️</span>Aktualisieren</h3>
+            <p>
+              <code>sudo disslxt update</code> prüft die Lizenz, lädt die neueste signierte Version,
+              legt vorher eine Sicherung an und startet disslxt neu. Antwortet die neue Version
+              nicht, geht es zurück auf die alte.
+            </p>
+            <p>
+              Mit abgelaufenem Schlüssel läuft disslxt weiter, nur das Update ist gesperrt – trag
+              dann mit <code>sudo disslxt lizenz DX-…</code> einen gültigen Schlüssel ein.
+            </p>
+          </article>
+          <article class="topic" id="sichern">
+            <h3><span class="ico" aria-hidden="true">💾</span>Sichern &amp; Wiederherstellen</h3>
+            <ul>
+              <li>
+                <code>sudo disslxt backup</code> sichert Datenbank und Dateien. Vor jedem Update
+                passiert das automatisch.
+              </li>
+              <li>
+                <code>sudo disslxt restore</code> zeigt die vorhandenen Sicherungen;
+                <code>sudo disslxt restore DATEI</code> spielt eine davon zurück.
+              </li>
+            </ul>
+            <p class="tip">
+              Die Sicherungen liegen auf demselben Server. Kopiere sie regelmäßig woandershin –
+              fällt der Server aus, sind sie sonst mit weg.
+            </p>
+          </article>
+          <article class="topic" id="deinstallieren">
+            <h3><span class="ico" aria-hidden="true">🧹</span>Deinstallieren</h3>
+            <p>
+              <code>sudo disslxt uninstall</code> stoppt und entfernt die Dienste von disslxt.
+              Vorher fragt der Befehl nach, und er sagt dir, ob Daten und Sicherungen bleiben oder
+              mit gelöscht werden. Willst du später neu anfangen, lege vorher eine Sicherung an und
+              kopiere sie vom Server.
+            </p>
+          </article>
+          <article class="topic" id="selbst-probleme">
+            <h3><span class="ico" aria-hidden="true">🩺</span>Wenn es hakt</h3>
+            <ul>
+              <li>
+                <strong>Erst mal nachsehen:</strong> <code>sudo disslxt status</code> zeigt, was
+                läuft; <code>sudo disslxt logs</code> zeigt die Protokolle.
+              </li>
+              <li>
+                <strong>Kein Zertifikat / Seite lädt nicht:</strong> Zeigt der DNS-Eintrag wirklich
+                auf den Server? Sind Ports 80 und 443 offen – auch beim Hoster? Steht ein Proxy
+                davor, kann das Zertifikat nicht geholt werden.
+              </li>
+              <li>
+                <strong>„Lizenz ungültig“:</strong> Schlüssel genau so eintragen, wie er in der Mail
+                steht. Der Server muss <code>lizenz.slxt.dev</code> per HTTPS erreichen.
+              </li>
+              <li>
+                <strong>Keine Bestätigungs-Mails:</strong> Zugangsdaten des Mailservers prüfen. Bis
+                dahin schaltest du Konten mit <code>sudo disslxt admin MAIL</code> frei.
+              </li>
+              <li>
+                <strong>Anrufe verbinden nicht:</strong> Anrufe laufen direkt zwischen den Geräten.
+                In manchen Firmen- oder Schulnetzen klappt das nur mit einem TURN-Server.
+              </li>
+              <li>
+                <strong>Nach einem Update geht nichts mehr:</strong>
+                <code>sudo disslxt restore</code> mit der Sicherung vom Update.
+              </li>
+            </ul>
+          </article>
+          <article class="topic" id="nach-hause">
+            <h3><span class="ico" aria-hidden="true">📡</span>Was dein Server nach außen sendet</h3>
+            <p>
+              disslxt telefoniert nicht nach Hause – bis auf die <strong>Lizenzprüfung</strong> beim
+              Installieren, vor Updates, bei <code>disslxt lizenz</code> und einmal am Tag aus dem
+              laufenden Server. Dabei gehen genau vier Angaben an <code>lizenz.slxt.dev</code>:
+            </p>
+            <ul>
+              <li>der Lizenzschlüssel,</li>
+              <li>das Produkt („disslxt“),</li>
+              <li>
+                eine anonyme Server-Kennung – eine Prüfsumme, aus der sich dein Server nicht
+                ermitteln lässt,
+              </li>
+              <li>die Versionsnummer.</li>
+            </ul>
+            <p>
+              Keine Namen, E-Mail-Adressen, Nachrichten, Nutzerzahlen oder Nutzungsstatistik.
+              Weitere Verbindungen entstehen nur durch das, was du einrichtest oder auslöst: Images
+              und Releases (ghcr.io, GitHub, Docker Hub), das Zertifikat (Let’s Encrypt), dein
+              Mailserver und – je nach Einstellung – Link-Vorschau, GIF-Suche und Push-Dienste der
+              Browser.
+            </p>
           </article>
         </section>
 

@@ -8,6 +8,7 @@ import { useChatStore } from '../store/chat';
 import { useTypingStore } from '../store/typing';
 import { RealtimeClient } from './socket';
 import { loadVoiceState } from '../voice/voiceState';
+import { desktopNotify } from '../desktop/desktop';
 
 const RealtimeContext = createContext<RealtimeClient | null>(null);
 
@@ -155,6 +156,7 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
       useChatStore.getState().applyEvent(ev, userId);
       trackSocial(ev, userId);
       autoRead(ev, userId);
+      desktopNotify(ev, userId, activeView.channelId);
     });
     const offStatus = c.onStatus((status) => {
       chat.setConnection(status);

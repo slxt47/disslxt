@@ -1,0 +1,12 @@
+{
+  "name": "disslxt-mobil",
+  "version": "1.0.0",
+  "private": true,
+  "description": "disslxt – Android-App als Trusted Web Activity (Projekt erzeugt mit Bubblewrap)",
+  "scripts": {
+    "erzeugen": "node scripts/twa-erzeugen.mjs android ../frontend/public/manifest.webmanifest"
+  },
+  "devDependencies": {
+    "@bubblewrap/core": "1.27.0"
+  }
+}

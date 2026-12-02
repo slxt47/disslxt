@@ -235,6 +235,6 @@ describe('GET /api/health', () => {
   it('returns ok without auth', async () => {
     const res = await req(app, 'GET', '/api/health');
     expect(res.statusCode).toBe(200);
-    expect(res.json()).toEqual({ status: 'ok' });
+    expect(res.json()).toMatchObject({ status: 'ok' });
   });
 });

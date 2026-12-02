@@ -30,6 +30,8 @@ import { BadgeService } from './badge.service.js';
 import { AdminService } from './admin.service.js';
 import { AccountService } from './account.service.js';
 import type { PushSender } from '../lib/push.js';
+import { VERSION } from '../lib/version.js';
+import { LicenseService } from './license.service.js';
 
 export interface Services {
   auth: AuthService;
@@ -55,6 +57,7 @@ export interface Services {
   status: StatusService;
   linkPreviews: LinkPreviewService;
   transcripts: TranscriptionService;
+  license: LicenseService;
 }
 
 export function createServices(
@@ -135,6 +138,8 @@ export function createServices(
   });
   const turnUsage = new TurnUsageService(db, config.ice.monthlyLimitBytes);
   const ice = new IceService(config, log, fetch, async () => (await turnUsage.status()).exhausted);
+  // Nur auf selbst installierten Servern aktiv (DISSLXT_LIZENZ), sonst ohne Wirkung.
+  const license = new LicenseService(config.license, VERSION, log);
   return {
     auth,
     guilds,
@@ -159,5 +164,6 @@ export function createServices(
     status,
     linkPreviews,
     transcripts,
+    license,
   };
 }

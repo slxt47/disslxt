@@ -4,6 +4,7 @@ import { api } from '../api/endpoints';
 import { isIos } from '../pwa/platform';
 import { currentPushState, disablePush, enablePush, type PushState } from '../pwa/push';
 import { usePushStore } from '../store/push';
+import { desktopApp } from '../desktop/desktop';
 import { InstallGuide } from './InstallGuide';
 import { Modal } from './Modal';
 import { AccountSettings } from './AccountSettings';
@@ -82,15 +83,40 @@ export function SettingsDialog({
       );
     });
 
+  // Desktop app: no Web Push in Electron, the app shows system notifications itself while it runs.
+  const desktop = desktopApp();
+  const desktopTest = () => {
+    desktop?.benachrichtigen({
+      titel: 'disslxt',
+      text: 'Mitteilungen sind aktiv. So sehen neue Nachrichten aus.',
+      pfad: '/',
+      kennung: 'test',
+    });
+    setInfo('Testmitteilung angezeigt.');
+  };
+
   return (
     <Modal title="Einstellungen" onClose={onClose} testId="settings-dialog">
       <section className="settings-section" aria-labelledby="settings-push">
         <h3 id="settings-push">Mitteilungen</h3>
-        <p className="muted" data-testid="push-state" data-state={state ?? 'loading'}>
-          {state ? STATE_TEXT[state] : 'Lädt…'}
-        </p>
-        {state === 'needs-install' && <InstallGuide />}
-        {state === 'off' && (
+        {desktop ? (
+          <>
+            <p className="muted" data-testid="push-state" data-state="desktop">
+              Die Desktop-App zeigt Mitteilungen des Systems, solange sie läuft – auch geschlossen
+              als Symbol in der Taskleiste bzw. Menüleiste. Ob sie erscheinen dürfen, regelst du in
+              den Mitteilungs-Einstellungen deines Systems.
+            </p>
+            <button className="btn" data-testid="push-test" onClick={desktopTest}>
+              Testmitteilung anzeigen
+            </button>
+          </>
+        ) : (
+          <p className="muted" data-testid="push-state" data-state={state ?? 'loading'}>
+            {state ? STATE_TEXT[state] : 'Lädt…'}
+          </p>
+        )}
+        {!desktop && state === 'needs-install' && <InstallGuide />}
+        {!desktop && state === 'off' && (
           <button
             className="btn primary"
             data-testid="push-enable"
@@ -100,7 +126,7 @@ export function SettingsDialog({
             Mitteilungen aktivieren
           </button>
         )}
-        {state === 'on' && (
+        {!desktop && state === 'on' && (
           <div className="settings-row">
             <button
               className="btn"
