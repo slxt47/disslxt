@@ -76,6 +76,23 @@ export class MemoryMailer implements Mailer {
   close(): void {}
 }
 
+/**
+ * MAIL_TRANSPORT=off: verschickt nichts (selbst gehostet ohne SMTP). Protokolliert nur den Betreff –
+ * nie Empfänger oder Inhalt, denn darin stehen Bestätigungs- und Passwort-Links.
+ */
+export class DisabledMailer implements Mailer {
+  constructor(private readonly log?: FastifyBaseLogger) {}
+
+  send(message: MailMessage): Promise<void> {
+    this.log?.warn({ subject: message.subject }, 'mail not sent (MAIL_TRANSPORT=off)');
+    return Promise.resolve();
+  }
+
+  close(): void {}
+}
+
 export function createMailer(config: MailConfig, log?: FastifyBaseLogger): Mailer {
-  return config.transport === 'smtp' ? new SmtpMailer(config) : new MemoryMailer(log);
+  if (config.transport === 'smtp') return new SmtpMailer(config);
+  if (config.transport === 'off') return new DisabledMailer(log);
+  return new MemoryMailer(log);
 }

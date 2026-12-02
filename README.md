@@ -11,6 +11,27 @@ Erfüllte Erfolgskriterien (jeweils per Playwright-E2E-Test abgesichert):
 
 Jede Funktion hat eine eigene Seite: [docs/funktionen](docs/funktionen/README.md).
 
+## Selbst hosten
+
+Eigener disslxt-Server mit einer Zeile (Debian/Ubuntu, Docker, automatisches HTTPS, Backups,
+Befehl `disslxt` für Update/Backup/Wiederherstellen):
+
+```sh
+curl -fsSL https://disslxt-info.slxt.org/get.sh | sudo bash -s -- --lizenz DX-…
+```
+
+Installer und Anleitung: [github.com/slxt47/disslxt-server](https://github.com/slxt47/disslxt-server).
+Images, Lizenzprüfung, Umgebungsvariablen und der Release-Ablauf stehen in
+[docs/SELBST-HOSTEN.md](docs/SELBST-HOSTEN.md). Lizenzschlüssel: <https://lizenz.slxt.dev/?produkt=disslxt>.
+
+## Lizenz
+
+disslxt steht ab Version 1.0.0 unter der [Elastic License 2.0](LICENSE) (ELv2): Nutzen, ändern und
+selbst betreiben ist erlaubt – auch im Verein oder in der Firma. Nicht erlaubt ist, disslxt Dritten
+als gehosteten oder verwalteten Dienst anzubieten, die Lizenzprüfung zu umgehen oder Hinweise auf
+die Lizenz zu entfernen. Fremde Bestandteile (npm-Pakete, whisper.cpp mit Sprachmodell, Schriften,
+Icons) behalten ihre eigenen Lizenzen.
+
 ## Aufbau
 
 pnpm-Monorepo:
@@ -612,7 +633,7 @@ docker compose up -d
 | `WS_HEARTBEAT_MS`                                     | `30000`                                            | Server-Ping-Intervall für WebSockets                                                                                       |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | –                                                  | nur Docker Compose                                                                                                         |
 | `PUBLIC_URL`                                          | `http://localhost:5173`                            | öffentliche HTTPS-Adresse, z. B. `https://disslxt.slxt.org`; Basis für Mail-Links und einziger erlaubter Origin in Compose |
-| `MAIL_TRANSPORT`                                      | `log`                                              | `smtp` (Pflicht in Produktion) oder `log` (Mails im Speicher, nur Dev/Test)                                                |
+| `MAIL_TRANSPORT`                                      | `log`                                              | `smtp` (Produktion), `log` (Mails im Speicher, nur Dev/Test) oder `off` (keine Mails, selbst gehostet ohne SMTP)           |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE`             | – / `587` / `false`                                | SMTP-Server; `false` = STARTTLS (erzwungen), `true` = TLS auf 465                                                          |
 | `SMTP_USER` / `SMTP_PASS`                             | –                                                  | Zugangsdaten (iCloud: Apple-ID-Adresse + App-spezifisches Passwort)                                                        |
 | `MAIL_FROM`                                           | –                                                  | Absender, z. B. `disslxt <noreply@slxt.org>`                                                                               |
@@ -630,6 +651,13 @@ docker compose up -d
 | `CLOUDFLARE_TURN_KEY_ID` / `_API_TOKEN`               | –                                                  | Cloudflare Realtime TURN (kurzlebige Zugangsdaten per API)                                                                 |
 | `TURN_URLS` / `TURN_USERNAME` / `TURN_CREDENTIAL`     | –                                                  | eigener TURN-Server (z. B. coturn)                                                                                         |
 | `TURN_MONTHLY_LIMIT_GB`                               | `900`                                              | ab dieser Relay-Menge pro Monat kein TURN mehr (nur STUN)                                                                  |
+| `DISSLXT_LIZENZ`                                      | –                                                  | Lizenzschlüssel `DX-…` selbst gehosteter Server; leer = keine Lizenzprüfung ([SELBST-HOSTEN](docs/SELBST-HOSTEN.md))       |
+| `DISSLXT_LIZENZ_URL`                                  | `https://lizenz.slxt.dev/api/v1/pruefen`           | Prüfadresse des Lizenzdienstes (nur für Tests ändern)                                                                      |
+| `DISSLXT_MACHINE_ID_DATEI`                            | `/etc/machine-id`                                  | Quelle der anonymen Server-ID (Compose: schreibgeschützt eingebunden)                                                      |
+| `DISSLXT_IMPRESSUM_URL`                               | –                                                  | Impressum des Betreibers; selbst gehostet erscheinen nur eingetragene Rechtstexte                                          |
+| `DISSLXT_DATENSCHUTZ_URL`                             | –                                                  | Datenschutzerklärung des Betreibers (sonst gehen sie den Seiten von disslxt.slxt.org vor)                                  |
+| `DISSLXT_NUTZUNGSBEDINGUNGEN_URL`                     | –                                                  | Nutzungsbedingungen des Betreibers                                                                                         |
+| `DISSLXT_VERSION`                                     | Datei `VERSION`                                    | Version (setzt das Release-Image); `/api/health` und `/api/instance` melden sie                                            |
 
 Es werden keine Secrets im Repository gespeichert; `.env` ist in `.gitignore`.
 

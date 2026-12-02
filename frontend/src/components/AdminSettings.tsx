@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api/endpoints';
 import { useAuthStore } from '../store/auth';
 import { AdminPanel } from './AdminPanel';
+import { LicenseStatus } from './LicenseStatus';
 
 const gb = (b: number) => (b / 1e9).toLocaleString('de-DE', { maximumFractionDigits: 2 });
 
@@ -34,6 +35,7 @@ export function AdminSettings() {
         Nachrichten, Dateien, Sprachnachrichten und Bilder zusammen. Ist die Grenze erreicht, nimmt
         disslxt nichts Neues mehr an, bis etwas gelöscht wird.
       </p>
+      <LicenseStatus />
       <AdminPanel />
     </section>
   );

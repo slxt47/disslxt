@@ -1,6 +1,7 @@
 {
   "name": "disslxt",
   "private": true,
+  "license": "Elastic-2.0",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "engines": {
