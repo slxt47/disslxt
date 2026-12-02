@@ -6,7 +6,7 @@
     <title>disslxt – Chat für deine Leute</title>
     <meta
       name="description"
-      content="disslxt ist ein Chat für Freundeskreise, Vereine und Teams: Server und Kanäle, Sprach- und Videoanrufe, Gruppen, Bilder und GIFs. Werbefrei, ohne Tracking, gehostet in der EU."
+      content="disslxt ist ein Chat für Freundeskreise, Vereine und Teams: Server und Kanäle, Sprach- und Videoanrufe, Gruppen, Bilder und GIFs. Werbefrei, ohne Tracking, gehostet in der EU – mit Apps für Windows, macOS, Linux und Android, Live-Demo und zum Selbst-Hosten."
     />
     <link rel="icon" href="/_/web-icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/_/web-favicon-32.png" sizes="32x32" />
@@ -14,10 +14,10 @@
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0e2a" />
     <script src="/_/modus.js?v=6"></script>
-    <link rel="stylesheet" href="/_/slxt.css?v=5" />
-    <link rel="stylesheet" href="/web.css?v=2" />
+    <link rel="stylesheet" href="/_/slxt.css?v=6" />
+    <link rel="stylesheet" href="/web.css?v=3" />
     <script src="/_/himmel.js?v=1" defer></script>
-    <script src="/_/site.js" defer></script>
+    <script src="/_/site.js?v=2" defer></script>
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -25,8 +25,10 @@
       <div class="wrap">
         <a class="brand" href="/"><img src="/_/web-icon.svg" alt="" />disslxt</a>
         <nav aria-label="Hauptmenü">
-          <a class="hide-sm" href="#funktionen">Funktionen</a>
-          <a class="hide-sm" href="#datenschutz">Datenschutz</a>
+          <a class="hide-md" href="#funktionen">Funktionen</a>
+          <a class="hide-sm" href="#apps">Apps</a>
+          <a class="hide-sm" href="#selbst-hosten">Selbst hosten</a>
+          <a class="hide-md" href="/demo/">Demo</a>
           <a href="https://disslxt-hilfe.slxt.org/">Hilfe</a>
         </nav>
         <button type="button" class="modus-knopf" data-modus-schalter></button>
@@ -41,16 +43,17 @@
           <h1>Ein Ort für <span class="gradient-text">deine Leute.</span></h1>
           <p class="lead">
             Server für deine Runde, Kanäle für jedes Thema, Anrufe mit einem Tipp. Ohne Werbung,
-            ohne Tracking – direkt im Browser oder als App auf dem Home-Bildschirm.
+            ohne Tracking – im Browser, als App oder auf deinem eigenen Server.
           </p>
           <div class="cta-row">
             <a class="btn primary" href="https://disslxt.slxt.org/register"
               >Kostenlos registrieren</a
             >
-            <a class="btn ghost" href="https://disslxt-hilfe.slxt.org/">So funktioniert’s</a>
+            <a class="btn ghost" href="/demo/">Live-Demo ansehen</a>
           </div>
           <p class="hero-note">
-            Läuft auf iPhone, Android, Mac, Windows und Linux. Nichts zu installieren.
+            Im Browser auf jedem Gerät – oder als App für Windows, macOS, Linux und Android. Die
+            Demo läuft ohne Konto, mit erfundenen Daten.
           </p>
 
           <div
@@ -231,12 +234,236 @@
             </article>
             <article class="feature reveal">
               <div class="ico" aria-hidden="true">📲</div>
-              <h3>Wie eine echte App</h3>
+              <h3>Apps für jedes Gerät</h3>
               <p>
-                Zum Home-Bildschirm hinzufügen und disslxt startet im Vollbild – ganz ohne App
-                Store.
+                Desktop-App für Windows, macOS und Linux, Android-App – beide halten sich selbst
+                aktuell. Auf dem iPhone: einfach zum Home-Bildschirm hinzufügen.
               </p>
             </article>
+            <article class="feature reveal">
+              <div class="ico" aria-hidden="true">🖥️</div>
+              <h3>Auf deinem Server</h3>
+              <p>
+                Ein Befehl installiert disslxt auf deinem eigenen Linux-Server – mit kostenlosem
+                Lizenzschlüssel, Updates und Sicherungen.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo">
+        <div class="wrap">
+          <div class="demo-karte reveal">
+            <div>
+              <span class="eyebrow">Live-Demo</span>
+              <h2>Erst mal reinschauen?</h2>
+              <p>
+                Die Demo ist das echte disslxt – mit erfundenen Leuten, Servern und Nachrichten.
+                Schreib etwas, reagiere, stimm ab, öffne Threads: Die anderen antworten sogar.
+              </p>
+              <ul class="haken">
+                <li>Kein Konto, keine E-Mail-Adresse</li>
+                <li>Läuft nur in deinem Browser – es wird nichts gesendet oder gespeichert</li>
+                <li>Neu laden setzt alles zurück</li>
+              </ul>
+              <div class="cta-row links">
+                <a class="btn primary" href="/demo/">Live-Demo öffnen</a>
+              </div>
+            </div>
+            <div class="demo-vorschau" aria-hidden="true">
+              <div class="demo-zeile">
+                <span class="avatar a2">J</span>
+                <p><b>Jonas</b> Wer ist am Samstag beim Grillen dabei? 🔥</p>
+              </div>
+              <div class="demo-zeile">
+                <span class="avatar a3">L</span>
+                <p><b>Lena</b> Ich bring Nudelsalat mit 🥗</p>
+              </div>
+              <div class="demo-zeile">
+                <span class="avatar a1">M</span>
+                <p>
+                  <b>Mia</b> Was grillen wir?
+                  <span class="umfrage"><i class="voll"></i>Gemüsespieße</span>
+                </p>
+              </div>
+              <div class="demo-tippt">Kai schreibt…</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="apps">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Apps</span>
+            <h2>disslxt auf allen Geräten.</h2>
+            <p class="lead">
+              Im Browser läuft disslxt sofort. Lieber eine eigene App? Für Computer und Android gibt
+              es sie zum Herunterladen – Updates kommen von selbst.
+            </p>
+          </div>
+          <div class="apps">
+            <article class="app-karte reveal">
+              <div class="ico" aria-hidden="true">🪟</div>
+              <h3>Windows</h3>
+              <p>Installer (.exe) oder ZIP zum Entpacken. Ab Windows 10.</p>
+              <a
+                class="btn ghost small"
+                href="https://github.com/slxt47/disslxt/releases?q=desktop-v&amp;expanded=true"
+                >Herunterladen<span class="sr-only"> für Windows</span></a
+              >
+            </article>
+            <article class="app-karte reveal">
+              <div class="ico" aria-hidden="true">🍎</div>
+              <h3>macOS</h3>
+              <p>.dmg für Apple-Chip (arm64) und Intel (x64). In den Ordner „Programme“ ziehen.</p>
+              <a
+                class="btn ghost small"
+                href="https://github.com/slxt47/disslxt/releases?q=desktop-v&amp;expanded=true"
+                >Herunterladen<span class="sr-only"> für macOS</span></a
+              >
+            </article>
+            <article class="app-karte reveal">
+              <div class="ico" aria-hidden="true">🐧</div>
+              <h3>Linux</h3>
+              <p>
+                AppImage (läuft überall, aktualisiert sich selbst) oder .deb für Debian und Ubuntu.
+              </p>
+              <a
+                class="btn ghost small"
+                href="https://github.com/slxt47/disslxt/releases?q=desktop-v&amp;expanded=true"
+                >Herunterladen<span class="sr-only"> für Linux</span></a
+              >
+            </article>
+            <article class="app-karte reveal">
+              <div class="ico" aria-hidden="true">🤖</div>
+              <h3>Android</h3>
+              <p>APK-Datei zum Installieren – im Vollbild, mit Updates in der App.</p>
+              <a
+                class="btn ghost small"
+                href="https://github.com/slxt47/disslxt/releases?q=android-v&amp;expanded=true"
+                >APK laden</a
+              >
+            </article>
+            <article class="app-karte reveal">
+              <div class="ico" aria-hidden="true">📱</div>
+              <h3>iPhone &amp; iPad</h3>
+              <p>In Safari öffnen und „Zum Home-Bildschirm“ – dann startet disslxt wie eine App.</p>
+              <a class="btn ghost small" href="https://disslxt-hilfe.slxt.org/#app">So geht’s</a>
+            </article>
+          </div>
+          <div class="update-info reveal">
+            <b>🔄 Automatische Updates</b>
+            <p>
+              Die Desktop-App schaut kurz nach dem Start und dann alle 6 Stunden nach, lädt neue
+              Versionen im Hintergrund und installiert sie beim Beenden. Die Android-App fragt etwa
+              zweimal am Tag und lässt dich das Update bestätigen. Gefragt wird nur bei GitHub, wo
+              die Apps liegen – ohne Konto und ohne Gerätekennung.
+            </p>
+            <p>
+              Die Apps sind nicht mit einem gekauften Zertifikat signiert: Windows und macOS warnen
+              deshalb beim ersten Start. Wie es trotzdem geht, steht in der
+              <a href="https://disslxt-hilfe.slxt.org/#desktop-app">Hilfe</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="selbst-hosten">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Selbst hosten</span>
+            <h2>Dein eigener disslxt-Server.</h2>
+            <p class="lead">
+              Ein Befehl richtet disslxt auf deinem Linux-Server ein – samt Datenbank und HTTPS für
+              deine Domain. Deine Gespräche bleiben bei dir.
+            </p>
+          </div>
+          <div class="befehl reveal">
+            <span class="befehl-prompt" aria-hidden="true">$</span>
+            <pre><code id="installbefehl">curl -fsSL https://disslxt-info.slxt.org/get.sh | sudo bash -s -- --lizenz DX-XXXXX-XXXXX-XXXXX-XXXXX</code></pre>
+            <button
+              type="button"
+              class="btn ghost small kopieren"
+              data-kopieren="installbefehl"
+              hidden
+            >
+              Kopieren
+            </button>
+          </div>
+          <p class="befehl-hinweis reveal">
+            <span class="sr-only" aria-live="polite" data-kopiert-meldung></span>
+            Statt <code>DX-XXXXX-…</code> setzt du deinen Lizenzschlüssel ein. Das Skript lädt das
+            neueste signierte Release von
+            <a href="https://github.com/slxt47/disslxt-server">github.com/slxt47/disslxt-server</a>
+            und prüft es, bevor es startet – lies es gern vorher. Schritt für Schritt:
+            <a href="https://disslxt-hilfe.slxt.org/#selbst-hosten">Hilfe „Selbst hosten“</a>.
+          </p>
+          <ol class="steps">
+            <li class="reveal">
+              <h3>Schlüssel anfragen</h3>
+              <p>
+                Kostenlos auf <a href="https://lizenz.slxt.dev/?produkt=disslxt">lizenz.slxt.dev</a>
+                – er kommt per E-Mail.
+              </p>
+            </li>
+            <li class="reveal">
+              <h3>Domain einrichten</h3>
+              <p>Ein DNS-Eintrag, z. B. <code>chat.example.org</code>, auf deinen Server.</p>
+            </li>
+            <li class="reveal">
+              <h3>Befehl ausführen</h3>
+              <p>
+                Per SSH auf dem Server einfügen, Fragen beantworten – fertig. Danach hilft der
+                Befehl <code>disslxt</code>.
+              </p>
+            </li>
+          </ol>
+          <div class="hosten">
+            <div class="reveal">
+              <b>📦 Das ist dabei</b>
+              <ul>
+                <li>disslxt mit Chat, Sprachkanälen, Anrufen und Dateien</li>
+                <li>Datenbank und HTTPS mit automatischem Zertifikat</li>
+                <li>Fertige Images von <code>ghcr.io</code>, signierte Releases</li>
+                <li>
+                  Befehl <code>disslxt</code> für Status, Updates, Sicherungen, Wiederherstellen,
+                  Protokolle und Deinstallieren
+                </li>
+              </ul>
+            </div>
+            <div class="reveal">
+              <b>🧰 Das brauchst du</b>
+              <ul>
+                <li>Linux-Server (x86_64 oder arm64) mit Docker – fehlt es, hilft der Installer</li>
+                <li>Eine eigene Domain mit DNS-Eintrag auf den Server</li>
+                <li>Offene Ports 80 und 443</li>
+                <li>Einen kostenlosen Lizenzschlüssel <code>DX-…</code></li>
+                <li>Optional einen Mailserver (SMTP) für Bestätigungs-Mails</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lizenz reveal">
+            <div>
+              <b>⚖️ Lizenz – kostenlos</b>
+              <p>
+                disslxt ist ab Version 1.0.0 quelloffen unter der
+                <strong>Elastic License 2.0</strong>. Selbst hosten und für eigene Zwecke anpassen
+                ist erlaubt – für dich, deine Familie, deinen Verein oder deine Firma. Nicht
+                erlaubt: disslxt als gehosteten Dienst für Dritte anbieten oder die Lizenzprüfung
+                umgehen oder entfernen. Läuft ein Schlüssel ab, läuft disslxt weiter – nur Updates
+                sind dann gesperrt.
+              </p>
+            </div>
+            <div class="cta-row links">
+              <a class="btn primary small" href="https://lizenz.slxt.dev/?produkt=disslxt"
+                >Schlüssel anfragen</a
+              >
+              <a class="btn ghost small" href="https://www.elastic.co/licensing/elastic-license"
+                >Lizenztext</a
+              >
+            </div>
           </div>
         </div>
       </section>
@@ -281,6 +508,100 @@
         </div>
       </section>
 
+      <section id="fragen">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Fragen</span>
+            <h2>Gut zu wissen.</h2>
+          </div>
+          <div class="faq">
+            <details class="reveal">
+              <summary>Was kostet disslxt?</summary>
+              <p>
+                Nichts. Auf <a href="https://disslxt.slxt.org/register">disslxt.slxt.org</a> nutzt
+                du disslxt kostenlos und ohne Werbung. Für deinen eigenen Server fragst du einen
+                kostenlosen Lizenzschlüssel auf
+                <a href="https://lizenz.slxt.dev/?produkt=disslxt">lizenz.slxt.dev</a> an.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Brauche ich eine App?</summary>
+              <p>
+                Nein – ein aktueller Browser reicht, auch am Handy. Die
+                <a href="#apps">Apps</a> für Windows, macOS, Linux und Android sind ein Extra:
+                eigenes Fenster bzw. Vollbild und Updates, die von selbst kommen. Am iPhone legst du
+                disslxt einfach auf den Home-Bildschirm.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Wie kommen Updates in die Apps – und was erfährt jemand dabei?</summary>
+              <p>
+                Die Apps fragen bei GitHub nach, ob es eine neue Version gibt (Desktop alle 6
+                Stunden, Android etwa zweimal am Tag), und laden sie von dort. GitHub sieht dabei
+                wie bei jedem Abruf deine IP-Adresse, aber kein Konto und keine Gerätekennung; wir
+                selbst erfahren nichts. Vor der Installation wird das Update geprüft. In der
+                Desktop-App kannst du automatische Updates im Menü ausschalten.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Kann ich disslxt auf meinem eigenen Server betreiben?</summary>
+              <p>
+                Ja. Mit einem Befehl und einem kostenlosen Lizenzschlüssel (<a href="#selbst-hosten"
+                  >so geht’s</a
+                >). Danach kümmert sich der Befehl <code>disslxt</code> um Updates, Sicherungen und
+                Wiederherstellung.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Was darf ich mit der Lizenz?</summary>
+              <p>
+                disslxt steht ab Version 1.0.0 unter der Elastic License 2.0: Du darfst es auf
+                deinen Servern betreiben – für dich, deine Familie, deinen Verein oder deine Firma –
+                und den Quellcode für eigene Zwecke anpassen. Nicht erlaubt ist, disslxt Dritten als
+                gehosteten oder verwalteten Dienst anzubieten oder die Lizenzprüfung zu umgehen, zu
+                ändern oder zu entfernen. Details in den
+                <a href="/nutzungsbedingungen.html#selbst-hosten">Nutzungsbedingungen</a>.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Schickt meine Installation Daten an euch?</summary>
+              <p>
+                Nur für die Lizenzprüfung: den Lizenzschlüssel, das Produkt („disslxt“), eine
+                anonyme Server-Kennung (eine Prüfsumme, aus der sich dein Server nicht ermitteln
+                lässt) und die Versionsnummer. Keine Namen, keine E-Mail-Adressen, keine
+                Nachrichten, keine Nutzungsstatistik. Das Programm selbst lädt dein Server von
+                GitHub.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Wer ist für die Daten auf meinem Server verantwortlich?</summary>
+              <p>
+                Du. Wer disslxt selbst betreibt, ist für die Daten dort verantwortlich (DSGVO) und
+                braucht eigene Rechtstexte. disslxt macht es dir leicht: keine Analyse- oder
+                Werbedienste, keine fremden Schriften, Datenexport und Konto löschen direkt in der
+                App.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Was speichert die Live-Demo?</summary>
+              <p>
+                Nichts. Die Demo baut keine Verbindung zu einem Server auf, Mikrofon und Kamera
+                bleiben aus, und was du eingibst, bleibt im Arbeitsspeicher dieses Browser-Tabs –
+                beim Neuladen ist es weg. Die Leute und Nachrichten darin sind erfunden.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Sind meine Nachrichten Ende-zu-Ende-verschlüsselt?</summary>
+              <p>
+                Nein. Alles wird verschlüsselt übertragen, liegt auf dem Server aber lesbar – sonst
+                gingen Suche, Link-Vorschau und Abschrift nicht. Anrufe laufen direkt zwischen den
+                Geräten. Wer ganz sicher gehen will, betreibt disslxt auf dem eigenen Server.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section id="start">
         <div class="wrap">
           <div class="section-head center reveal">
@@ -309,6 +630,7 @@
             <p>Kostenlos, werbefrei und in einer Minute eingerichtet.</p>
             <div class="cta-row">
               <a class="btn primary" href="https://disslxt.slxt.org/register">Jetzt registrieren</a>
+              <a class="btn ghost" href="/demo/">Live-Demo</a>
               <a class="btn ghost" href="https://disslxt.slxt.org/login"
                 >Ich habe schon ein Konto</a
               >
@@ -323,6 +645,8 @@
         <span>© 2026 disslxt</span>
         <nav aria-label="Rechtliches und Hilfe">
           <a href="https://disslxt-hilfe.slxt.org/">Hilfe</a>
+          <a href="/demo/">Live-Demo</a>
+          <a href="https://github.com/slxt47/disslxt">GitHub</a>
           <a href="/impressum.html">Impressum</a>
           <a href="/datenschutz.html">Datenschutz</a>
           <a href="/nutzungsbedingungen.html">Nutzungsbedingungen</a>
