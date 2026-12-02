@@ -269,6 +269,18 @@ Web-Push-Verschlüsselung (RFC 8291) Ende-zu-Ende verschlüsselt; der Push-Diens
 **Lokal/E2E:** `PUSH_TRANSPORT=memory` zeichnet Pushes auf statt sie zu senden
 (`GET /api/dev/pushes`, nur außerhalb von Produktion).
 
+## Desktop-App (Windows, macOS, Linux)
+
+`desktop/` ist eine schlanke Electron-Hülle um die Web-App (Vorgabe `https://disslxt.slxt.org`, eigene Instanz in
+`einstellungen.json`). Sie bringt Tray-Symbol, Mitteilungen des Systems (Brücke `window.disslxtDesktop`), Zähler für
+Ungelesenes aus dem Seitentitel, Start beim Anmelden, `disslxt://`-Links und eine eigene Bildschirmauswahl – und
+aktualisiert sich selbst über GitHub-Releases `desktop-vX.Y.Z` (Windows-Installer und AppImage über
+electron-updater, macOS mit eigenem Updater, deb/zip nur Hinweis). Pakete ohne gekaufte Zertifikate: Windows
+unsigniert, macOS ad-hoc signiert. Bauen, testen und veröffentlichen übernimmt `.github/workflows/desktop.yml` bei
+einem Tag `desktop-v*` (Update-E2E-Test auf allen drei Systemen, dann Release „disslxt Desktop X.Y.Z“). Lokal ohne
+Node: `sh desktop/scripts/docker-bauen.sh`, `docker-smoke.sh`, `docker-update-e2e.sh`. Alles Weitere:
+[docs/DESKTOP.md](docs/DESKTOP.md).
+
 ## Sprache: Diktieren, Vorlesen, Sprachnachrichten
 
 | Funktion          | Technik                                 | Wo es geht                                                | Datenschutz                                                         |
