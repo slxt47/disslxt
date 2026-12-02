@@ -13,3 +13,8 @@ caddy_config/
 .DS_Store
 caddy-root.crt
 data/
+
+# Live-Demo der Produktseite: Bau-Ergebnis und Zwischenspeicher (sites/demo/bauen.sh)
+sites/web/demo/
+sites/web/.demo-neu-*
+sites/demo/.cache/

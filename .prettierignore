@@ -9,3 +9,6 @@ docs
 # Kopien fremder Quellen: modus.js nur über ~/bin/modus/quelle.js + verteilen.py, himmel.js von slxt.dev
 sites/shared/modus.js
 sites/shared/himmel.js
+# Live-Demo: Bau-Ergebnis und Zwischenspeicher (sites/demo/bauen.sh)
+sites/web/demo
+sites/demo/.cache

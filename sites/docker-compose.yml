@@ -29,6 +29,8 @@ services:
       - ./web:/usr/share/nginx/html:ro
       - ./shared:/usr/share/nginx/shared:ro
       - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      # /get.sh (Installer) und /demo/ (Live-Demo) gibt es nur hier
+      - ./deploy/produktseite.conf:/etc/nginx/disslxt/produktseite.conf:ro
 
   hilfe:
     <<: *nginx
