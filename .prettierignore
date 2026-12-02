@@ -11,3 +11,6 @@ sites/shared/modus.js
 sites/shared/himmel.js
 # Android-Projekt: von Bubblewrap erzeugt (mobil/scripts/twa-erzeugen.sh), Test-Daten = echte API-Antworten
 mobil/android
+# Live-Demo: Bau-Ergebnis und Zwischenspeicher (sites/demo/bauen.sh)
+sites/web/demo
+sites/demo/.cache

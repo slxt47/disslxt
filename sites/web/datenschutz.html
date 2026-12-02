@@ -8,7 +8,7 @@
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0e2a" />
     <script src="/_/modus.js?v=6"></script>
-    <link rel="stylesheet" href="/_/slxt.css?v=5" />
+    <link rel="stylesheet" href="/_/slxt.css?v=6" />
     <script src="/_/himmel.js?v=1" defer></script>
   </head>
   <body>
@@ -26,11 +26,13 @@
 
     <main id="inhalt" class="legal">
       <h1>Datenschutzerklärung</h1>
-      <p class="stand">Stand: 6. November 2026</p>
+      <p class="stand">Stand: 2. Dezember 2026</p>
       <p>
-        Diese Erklärung gilt für den Chat-Dienst disslxt (die App) sowie für diese Produktseite und
-        die Hilfe-Seiten. Kurz gesagt: Wir verarbeiten nur, was für den Betrieb nötig ist, setzen
-        keine Analyse- oder Werbewerkzeuge ein und verkaufen keine Daten.
+        Diese Erklärung gilt für den Chat-Dienst disslxt (die App – im Browser und als App für
+        Windows, macOS, Linux und Android) sowie für diese Produktseite, die Live-Demo, die
+        Hilfe-Seiten und die Lizenzprüfung selbst gehosteter disslxt-Server. Kurz gesagt: Wir
+        verarbeiten nur, was für den Betrieb nötig ist, setzen keine Analyse- oder Werbewerkzeuge
+        ein und verkaufen keine Daten.
       </p>
 
       <h2>1. Verantwortlicher</h2>
@@ -40,7 +42,8 @@
       </p>
       <p>Ein Datenschutzbeauftragter ist gesetzlich nicht vorgeschrieben und nicht bestellt.</p>
 
-      <h2>2. Produktseite und Hilfe</h2>
+      <h2 id="seiten">2. Produktseite, Live-Demo, Hilfe und selbst gehostete Version</h2>
+      <h3>2.1 Produktseite und Hilfe</h3>
       <p>
         Beim Aufruf dieser Seiten verarbeitet der Server technisch notwendig deine IP-Adresse und
         Angaben deines Browsers, um die Seite auszuliefern. Es werden
@@ -54,6 +57,51 @@
         Schutz vor Angriffen). Cloudflare verarbeitet dabei deine IP-Adresse und kann zur Abwehr von
         Bots technisch notwendige Sicherheits-Cookies setzen (z. B.
         <code>__cf_bm</code>); diese dienen nicht dem Tracking.
+      </p>
+      <p>
+        Deine Wahl zwischen hellem und dunklem Modus bleibt nur in deinem Browser
+        (<code>localStorage</code>) und wird nicht übertragen; die Suche der Hilfe läuft ebenfalls
+        nur in deinem Browser. Links zu den Apps, zum Quellcode und zum Installer führen zu GitHub;
+        dort gilt die Datenschutzerklärung von GitHub.
+      </p>
+      <h3 id="demo">2.2 Live-Demo</h3>
+      <p>
+        Die Live-Demo unter <code>disslxt-info.slxt.org/demo/</code> läuft vollständig in deinem
+        Browser und zeigt nur erfundene Personen, Server und Nachrichten. Sie baut keine Verbindung
+        zu einem Server auf (das ist technisch gesperrt), verwendet weder Mikrofon noch Kamera noch
+        deinen Bildschirm, und was du dort schreibst oder auswählst, verlässt dein Gerät nicht. Es
+        wird nichts gespeichert: Alles liegt nur im Arbeitsspeicher dieses Browser-Tabs und ist nach
+        dem Neuladen oder Schließen weg. Die Hell/Dunkel-Wahl der Produktseite wird nur gelesen. Für
+        das Laden der Demo-Seite selbst gilt Abschnitt 2.1.
+      </p>
+      <h3 id="selbst-hosten">2.3 Selbst gehostete Version und Lizenz</h3>
+      <p>
+        Wer disslxt mit dem Installer (<code>disslxt-info.slxt.org/get.sh</code>) auf einem eigenen
+        Server installiert, betreibt diese Instanz selbst und ist für die Daten darin verantwortlich
+        – Konten, Nachrichten und Dateien dort erreichen uns nicht, und die Software sendet uns
+        außer der Lizenzprüfung nichts. Die Adresse <code>disslxt-info.slxt.org/get.sh</code> leitet
+        nur zur aktuellen Fassung des Installers auf GitHub weiter. Beim Installieren und
+        Aktualisieren lädt der Server das Programm direkt von GitHub (Releases von github.com,
+        Images von ghcr.io; GitHub, Inc., USA) und weitere Bausteine von Docker Hub (Docker, Inc.,
+        USA) – vom Server der betreibenden Person aus, nicht über uns.
+      </p>
+      <p>
+        <strong>Lizenzschlüssel anfragen:</strong> Den kostenlosen Schlüssel (<code>DX-…</code>)
+        fragst du auf <code>lizenz.slxt.dev</code> an. Die Angaben im Formular (Produkt, Name,
+        E-Mail-Adresse, optional Firma und Zweck, Anzahl Server, Sprache) speichern wir zusammen mit
+        dem Schlüssel (Produkt, Gültigkeit, erlaubte Zahl an Servern), um die Anfrage zu bearbeiten,
+        dir den Schlüssel per E-Mail zu schicken und die Lizenz zu verwalten.
+      </p>
+      <p>
+        <strong>Lizenzprüfung:</strong> Beim Installieren, vor jedem Update und in Abständen im
+        laufenden Betrieb prüft die Software den Schlüssel bei <code>lizenz.slxt.dev</code>.
+        Übertragen werden genau vier Angaben – der Schlüssel, das Produkt („disslxt“), eine anonyme
+        Server-Kennung (eine Prüfsumme, aus der sich der Server nicht ermitteln lässt) und die
+        Versionsnummer – sowie technisch bedingt die IP-Adresse des Servers. Gespeichert werden
+        Schlüssel, Server-Kennung, Version und Zeitpunkt der ersten und letzten Prüfung; die
+        IP-Adresse nicht. Namen, E-Mail-Adressen, Nachrichten, Nutzerzahlen oder sonstige
+        Nutzungsdaten der Instanz werden nie übertragen. Rechtsgrundlage für Anfrage und Prüfung:
+        Erfüllung des Lizenzvertrags (Art. 6 Abs. 1 lit. b DSGVO).
       </p>
 
       <h2>3. Die App disslxt</h2>
@@ -137,6 +185,25 @@
         verarbeitet der Hersteller die Sprachaufnahme auf seinen Servern (z. B. Google bei Chrome,
         Apple bei Safari). disslxt selbst erhält davon nur den fertigen Text.
       </p>
+      <h3 id="apps">3.9 Apps für Windows, macOS, Linux und Android</h3>
+      <p>
+        Die Apps zeigen disslxt.slxt.org in einem eigenen Fenster bzw. im Vollbild; für die App
+        selbst gilt alles oben Gesagte. Anmeldung und Einstellungen speichern die Apps wie ein
+        Browser auf deinem Gerät (unter macOS geschützt mit einem Schlüssel im Schlüsselbund,
+        „disslxt Safe Storage“).
+      </p>
+      <p>
+        <strong>Updates:</strong> Die Apps prüfen von sich aus, ob es eine neue Version gibt – die
+        Desktop-App kurz nach dem Start und danach alle 6 Stunden, die Android-App etwa zweimal am
+        Tag. Dafür und für den Download fragen sie bei GitHub an (api.github.com, github.com und die
+        Download-Server von GitHub; GitHub, Inc., USA, Data Privacy Framework). GitHub erfährt dabei
+        wie bei jedem Abruf deine IP-Adresse und die App-Version, aber kein Konto, keinen Namen und
+        keine Gerätekennung. Wir selbst erhalten dabei nichts. Ein Update wird vor der Installation
+        anhand der Prüfsumme bzw. der App-Signatur geprüft; auf Android bestätigst du die
+        Installation selbst. In der Desktop-App lässt sich die automatische Prüfung im Menü unter
+        „Automatisch aktualisieren“ ausschalten. Rechtsgrundlage: Sicherheit und Funktion der App
+        (Art. 6 Abs. 1 lit. f DSGVO).
+      </p>
 
       <h2>4. Empfänger und Auftragsverarbeiter</h2>
       <div class="table-scroll">
@@ -161,12 +228,20 @@
             </tr>
             <tr>
               <td>Apple Distribution International (iCloud Mail)</td>
-              <td>Versand der Bestätigungs- und Passwort-E-Mails</td>
+              <td>Versand der Bestätigungs- und Passwort-E-Mails und der Lizenzschlüssel</td>
               <td>EU / USA, Data Privacy Framework</td>
             </tr>
             <tr>
               <td>GIPHY (Shutterstock, Inc.)</td>
               <td>GIF-Suche und Anzeige der GIFs</td>
+              <td>USA, Data Privacy Framework</td>
+            </tr>
+            <tr>
+              <td>GitHub, Inc.</td>
+              <td>
+                Download der Apps und Update-Prüfung (direkt von deinem Gerät); Installer und
+                Programm für selbst gehostete Server
+              </td>
               <td>USA, Data Privacy Framework</td>
             </tr>
           </tbody>
@@ -190,6 +265,10 @@
           Backups: tägliche Stände 14 Tage, wöchentliche Stände 8 Wochen – danach sind gelöschte
           Daten auch dort weg.
         </li>
+        <li>
+          Lizenzanfragen und Lizenzprüfungen: solange die Lizenz besteht, danach höchstens ein Jahr.
+        </li>
+        <li>Live-Demo: es wird nichts gespeichert.</li>
       </ul>
 
       <h2>6. Deine Rechte</h2>

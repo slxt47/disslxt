@@ -1,5 +1,6 @@
 // disslxt-Seiten: Kopfzeile bekommt beim Scrollen eine Linie, Abschnitte blenden sanft ein,
-// in der Hilfe filtert das Suchfeld die Themen. Keine Cookies, kein Speicher, keine Anfragen.
+// in der Hilfe filtert das Suchfeld die Themen, Befehle lassen sich kopieren. Keine Cookies, kein Speicher,
+// keine Anfragen.
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -29,6 +30,32 @@
     );
     document.querySelectorAll('.reveal').forEach(function (el) {
       io.observe(el);
+    });
+  }
+
+  // Befehle kopieren (Produktseite, Hilfe): Knopf erscheint nur, wenn der Browser die Zwischenablage anbietet.
+  if (navigator.clipboard && window.isSecureContext) {
+    document.querySelectorAll('[data-kopieren]').forEach(function (knopf) {
+      var quelle = document.getElementById(knopf.getAttribute('data-kopieren'));
+      if (!quelle) return;
+      var meldung = document.querySelector('[data-kopiert-meldung]');
+      var text = knopf.textContent;
+      knopf.hidden = false;
+      knopf.addEventListener('click', function () {
+        navigator.clipboard.writeText((quelle.textContent || '').replace(/\s+/g, ' ').trim()).then(
+          function () {
+            knopf.textContent = 'Kopiert ✓';
+            if (meldung) meldung.textContent = 'Befehl kopiert.';
+            setTimeout(function () {
+              knopf.textContent = text;
+              if (meldung) meldung.textContent = '';
+            }, 2500);
+          },
+          function () {
+            if (meldung) meldung.textContent = 'Kopieren ging nicht – bitte von Hand markieren.';
+          },
+        );
+      });
     });
   }
 

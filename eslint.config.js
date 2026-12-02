@@ -14,6 +14,9 @@ export default tseslint.config(
       '**/playwright-report/**',
       '**/test-results/**',
       'backend/drizzle/**',
+      // Live-Demo: Bau-Ergebnis und Zwischenspeicher (sites/demo/bauen.sh)
+      'sites/web/demo/**',
+      'sites/demo/.cache/**',
     ],
   },
   js.configs.recommended,
@@ -43,6 +46,11 @@ export default tseslint.config(
   {
     files: ['frontend/public/theme-init.js'],
     languageOptions: { sourceType: 'script', globals: { ...globals.browser } },
+  },
+  {
+    // Fake-Schicht der Live-Demo: läuft im Browser als Teil des Frontend-Bundles
+    files: ['sites/demo/**/*.ts'],
+    languageOptions: { globals: { ...globals.browser } },
   },
   {
     files: ['frontend/public/sw.js'],
