@@ -117,9 +117,11 @@ ANDROID_CERT_SHA256=D9:38:E0:07:C7:C9:4E:04:33:F0:BD:3F:91:11:72:CF:04:1C:1A:FD:
   und baut die Liste), `docker-compose.yml` (Dienst `caddy`, `environment: ANDROID_CERT_SHA256`). Das Caddyfile steckt im
   Image – nach einer Änderung am Caddyfile das Caddy-Image neu bauen; eine Änderung nur am Wert in `.env` braucht nur
   einen Neustart des Containers (`docker compose up -d caddy`).
-- Test: `sh mobil/scripts/assetlinks-test.sh` startet je Fall einen Wegwerf-Caddy (Image aus `deploy/caddy.Dockerfile`)
-  und prüft 12 Fälle (ohne/leer → 404, ein/zwei/drei Werte → JSON, vier/kleingeschrieben/ohne Doppelpunkte/zu
-  kurz/Komma am Ende/eingeschleustes JSON/Unsinn → 404, jeweils GET und HEAD). Läuft auch im Workflow.
+- Test: `sh mobil/scripts/assetlinks-test.sh` startet je Fall einen Wegwerf-Caddy (Image aus `deploy/caddy.Dockerfile`,
+  mit einer Attrappe der App-Seite in `/srv`) und prüft 12 Fälle (ohne/leer → 404, ein/zwei/drei Werte → JSON,
+  vier/kleingeschrieben/ohne Doppelpunkte/zu kurz/Komma am Ende/eingeschleustes JSON/Unsinn → 404, jeweils GET und
+  HEAD), dass alle anderen Pfade weiter die App-Seite liefern und dass das Caddyfile `caddy fmt` entspricht. Läuft auch
+  im Workflow.
 - Prüfen nach dem Ausrollen: `curl https://disslxt.slxt.org/.well-known/assetlinks.json` und Googles
   [Statement List Tester](https://developers.google.com/digital-asset-links/tools/generator).
 
